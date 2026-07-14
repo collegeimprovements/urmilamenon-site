@@ -1,0 +1,43 @@
+Portfolio review notes for artwork placement on website
+
+Source: /home/ubuntu/upload/Urmila_Menon_Portfolio_2026.pdf
+Reviewed pages: 1-8
+
+Candidate artworks identified:
+
+1. Page 2 — Nan Lian Garden
+- Chinese / Hong Kong rooted visual language
+- Bright, reflective, urban-sketch feel
+- Strong fit for About section paragraph on creative practice and exhibitions across Hong Kong and internationally
+- Feels calm, cultured, and editorial rather than decorative
+
+2. Page 5 — Dance of Cultures
+- Explicit Chinese-Indian cultural collision theme
+- Mixed-media collage about layered identity and belonging
+- Strong conceptual fit for speaker brand: cross-cultural identity, belonging, communication
+- Good option if user wants the Chinese-Indian painting specifically represented
+
+3. Page 6 / Page 8 — How Do You Feel Today / All Over the Place
+- Abstract expressionist work used as Color Coded book-cover artwork
+- Strong tie to memoir, reflection, emotions beyond binaries, identity
+- Excellent fit for Workshops & Masterclasses because it reinforces reflection, storytelling, and emotional nuance
+
+4. Page 7 — Journal as Art
+- Sketchbook/process-oriented work
+- Good fit with brief preference for process-oriented, contemplative creative practice
+- More intimate and subtle, but less visually strong than the other options
+
+Recommended pair for first implementation:
+- About section: Page 5 Dance of Cultures (Chinese-Indian painting) OR Page 2 Nan Lian Garden if calmer tone is preferred
+- Workshops section: Page 6/8 How Do You Feel Today / All Over the Place because it directly reinforces creativity, reflection, and the book connection
+
+Current user cue:
+- User asked: "do u see the chinese indian painting in this one"
+- This strongly suggests Page 5 Dance of Cultures should likely be used in the About section.
+
+Next implementation intent:
+- Extract high-quality image assets from selected PDF pages
+- Upload them to webdev storage
+- Update About section copy + Four Identities card copy per pasted brief
+- Add one subtle artwork in About section and one artwork accent in Workshops section without changing layout structure
+- Keep site calm, premium, editorial, and speaker-first

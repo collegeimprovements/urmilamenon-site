@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "urmilamenon-site",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-05-05",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [
+    { "pattern": "urmilamenon.com", "custom_domain": true },
+    { "pattern": "www.urmilamenon.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [
+    {
+      "name": "SEB",
+      "destination_address": "urmilamenon.author@gmail.com"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
