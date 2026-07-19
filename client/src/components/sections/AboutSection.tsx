@@ -43,6 +43,22 @@ const identities: { role: string; description: React.ReactNode }[] = [
   },
 ];
 
+const headingStyle: React.CSSProperties = {
+  fontFamily: "'Playfair Display', Georgia, serif",
+  fontWeight: 600,
+  fontSize: "clamp(2rem, 4vw, 3rem)",
+  color: "#2D2D2D",
+  lineHeight: 1.1,
+};
+
+const heading = (
+  <>
+    A cross-generational
+    <br />
+    <span style={{ color: "#CC0000" }}>lens on leadership.</span>
+  </>
+);
+
 export default function AboutSection() {
   const imageRef = useScrollReveal(0.1) as React.RefObject<HTMLDivElement>;
   const textRef = useScrollReveal(0.15) as React.RefObject<HTMLDivElement>;
@@ -51,10 +67,21 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="py-20 md:py-32"
+      className="py-14 md:py-20"
       style={{ backgroundColor: "#FFFFFF", borderTop: "1px solid #E5E5E5" }}
     >
       <div className="container">
+        {/* Section header — sits above the grid so it reads before the portrait
+            on mobile, and matches the heading pattern of the other sections. */}
+        <div className="mb-10 md:mb-14">
+          <div className="section-label mb-5">About Urmila</div>
+          {/* Desktop-only here; on mobile the heading renders at the top of the
+              text column instead, to break up the long text run (client request). */}
+          <h2 className="hidden lg:block" style={headingStyle}>
+            {heading}
+          </h2>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Image column */}
           <div ref={imageRef as any} className="lg:col-span-5">
@@ -64,16 +91,17 @@ export default function AboutSection() {
                 style={{ aspectRatio: "4/5" }}
               >
                 <img
-                  src="/media/urmila-headshot-white-shirt_273b4b45.jpg"
-                  alt="Urmila Menon — headshot in white shirt"
+                  src="/media/urmila-headshot-red_19ae8444.jpeg"
+                  alt="Urmila Menon — portrait"
                   className="w-full h-full object-cover"
-                  style={{ objectPosition: "center 10%" }}
+                  style={{ objectPosition: "center 20%" }}
                 />
               </div>
-              {/* Red accent block */}
+              {/* Accent block — gray, not red: the portrait is red-toned and a red
+                  block merges into it rather than reading as a frame. */}
               <div
                 className="absolute -bottom-5 -right-5 w-20 h-20 hidden lg:block"
-                style={{ backgroundColor: "#CC0000", zIndex: -1 }}
+                style={{ backgroundColor: "#C9C9C9", zIndex: -1 }}
               />
             </div>
 
@@ -124,23 +152,9 @@ export default function AboutSection() {
 
           {/* Text column */}
           <div ref={textRef as any} className="lg:col-span-7 flex flex-col gap-7">
-            <div>
-              <div className="section-label mb-5">About Urmila</div>
-              <h2
-                style={{
-                  fontFamily: "'Playfair Display', Georgia, serif",
-                  fontWeight: 600,
-                  fontSize: "clamp(2rem, 4vw, 3rem)",
-                  color: "#2D2D2D",
-                  lineHeight: 1.1,
-                }}
-              >
-                A cross-generational
-                <br />
-                <span style={{ color: "#CC0000" }}>lens on leadership.</span>
-              </h2>
-            </div>
-
+            <h2 className="lg:hidden" style={headingStyle}>
+              {heading}
+            </h2>
             <div className="flex flex-col gap-5">
               <p
                 style={{
@@ -150,7 +164,7 @@ export default function AboutSection() {
                   lineHeight: 1.8,
                 }}
               >
-                Urmila Menon is a <strong>TEDx Speaker, #1 Amazon Bestselling Author, educator, and creative facilitator</strong> who helps leaders, educators, and organisations communicate with greater trust, clarity, and influence. Drawing on experience across schools, universities, organisations, and public platforms, she brings a distinctive cross-generational perspective to conversations on identity, belonging, communication, and leadership.
+                Urmila Menon is a <strong>TEDx speaker, #1 Amazon bestselling author, educator, and creative facilitator</strong> who helps leaders, educators, and organisations communicate with greater trust, clarity, and influence. Drawing on experience across schools, universities, organisations, and public platforms, she brings a distinctive cross-generational perspective to conversations on identity, belonging, communication, and leadership.
               </p>
               <p
                 style={{
@@ -175,7 +189,7 @@ export default function AboutSection() {
 
               {/* Artwork triptych — three pieces that tell the cross-cultural story */}
               <div style={{ marginTop: "0.75rem", marginBottom: "0.25rem" }}>
-                <div style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: "0.6875rem", color: "#AAAAAA", letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "0.75rem" }}>Selected Works</div>
+                <div style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: "0.6875rem", color: "#666666", letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "0.75rem" }}>Selected Works</div>
                 <div className="grid grid-cols-3 gap-3">
                   <div>
                     <div className="overflow-hidden" style={{ aspectRatio: "1/1" }}>
@@ -186,7 +200,7 @@ export default function AboutSection() {
                         style={{ objectPosition: "center center" }}
                       />
                     </div>
-                    <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.625rem", color: "#BBBBBB", letterSpacing: "0.08em", textTransform: "uppercase", marginTop: "0.375rem", lineHeight: 1.3 }}>Fields of Gold · 2019</div>
+                    <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.625rem", color: "#666666", letterSpacing: "0.08em", textTransform: "uppercase", marginTop: "0.375rem", lineHeight: 1.3 }}>Fields of Gold · 2019</div>
                   </div>
                   <div>
                     <div className="overflow-hidden" style={{ aspectRatio: "1/1" }}>
@@ -197,7 +211,7 @@ export default function AboutSection() {
                         style={{ objectPosition: "center center" }}
                       />
                     </div>
-                    <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.625rem", color: "#BBBBBB", letterSpacing: "0.08em", textTransform: "uppercase", marginTop: "0.375rem", lineHeight: 1.3 }}>Dance of Cultures · 2021</div>
+                    <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.625rem", color: "#666666", letterSpacing: "0.08em", textTransform: "uppercase", marginTop: "0.375rem", lineHeight: 1.3 }}>Dance of Cultures · 2021</div>
                   </div>
                   <div>
                     <div className="overflow-hidden" style={{ aspectRatio: "1/1" }}>
@@ -208,7 +222,7 @@ export default function AboutSection() {
                         style={{ objectPosition: "center center" }}
                       />
                     </div>
-                    <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.625rem", color: "#BBBBBB", letterSpacing: "0.08em", textTransform: "uppercase", marginTop: "0.375rem", lineHeight: 1.3 }}>All Over the Place · 2021</div>
+                    <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.625rem", color: "#666666", letterSpacing: "0.08em", textTransform: "uppercase", marginTop: "0.375rem", lineHeight: 1.3 }}>All Over the Place · 2021</div>
                   </div>
                 </div>
               </div>
@@ -252,7 +266,7 @@ export default function AboutSection() {
                   fontSize: "0.75rem",
                   letterSpacing: "0.18em",
                   textTransform: "uppercase",
-                  color: "#AAAAAA",
+                  color: "#666666",
                   marginBottom: "0.75rem",
                 }}
               >

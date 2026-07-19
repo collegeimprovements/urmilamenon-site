@@ -6,10 +6,11 @@
 
 import { useState, useEffect } from "react";
 
+// Order mirrors the on-page section order so anchor jumps always move forward.
 const navLinks = [
+  { href: "#book", label: "Book" },
   { href: "#speaking", label: "Speaking" },
   { href: "#programs", label: "Programs" },
-  { href: "#book", label: "Book" },
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
@@ -73,7 +74,7 @@ export default function Navigation() {
                   marginTop: "3px",
                 }}
               >
-                TEDx Speaker · Author · Educator
+                TEDx Speaker · Author · Educator · Artist
               </span>
             </a>
 
@@ -165,7 +166,7 @@ export default function Navigation() {
               Urmila Menon
             </div>
             <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.5625rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "#CC0000", marginTop: "4px" }}>
-              TEDx Speaker · Author · Educator
+              TEDx Speaker · Author · Educator · Artist
             </div>
           </div>
           {navLinks.map((link) => (

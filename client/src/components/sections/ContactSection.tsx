@@ -100,7 +100,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="py-20 md:py-32"
+      className="py-14 md:py-20"
       style={{ backgroundColor: "#FFFFFF", borderTop: "1px solid #E5E5E5" }}
     >
       <div className="container">
@@ -272,7 +272,7 @@ export default function ContactSection() {
                   style={{
                     fontFamily: "'Inter', sans-serif",
                     fontSize: "0.875rem",
-                    color: "#AAAAAA",
+                    color: "#666666",
                   }}
                 >
                   Response within 48 hours
@@ -296,7 +296,7 @@ export default function ContactSection() {
                       fontSize: "0.75rem",
                       letterSpacing: "0.14em",
                       textTransform: "uppercase",
-                      color: "#AAAAAA",
+                      color: "#666666",
                       marginBottom: "0.25rem",
                     }}
                   >

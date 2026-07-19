@@ -82,7 +82,7 @@ export default function SpeakingSection() {
   return (
     <section
       id="speaking"
-      className="py-20 md:py-32"
+      className="pt-14 md:pt-20 pb-14 md:pb-20"
       style={{ backgroundColor: "#FFFFFF" }}
     >
       <div className="container">
@@ -198,7 +198,7 @@ export default function SpeakingSection() {
                     fontSize: "0.75rem",
                     letterSpacing: "0.16em",
                     textTransform: "uppercase",
-                    color: "#AAAAAA",
+                    color: "#666666",
                     marginBottom: "0.5rem",
                   }}
                 >
@@ -295,7 +295,7 @@ export default function SpeakingSection() {
                 fontSize: "0.75rem",
                 letterSpacing: "0.22em",
                 textTransform: "uppercase",
-                color: "#AAAAAA",
+                color: "#666666",
                 marginBottom: "1rem",
               }}
             >

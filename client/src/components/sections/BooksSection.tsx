@@ -37,8 +37,8 @@ export default function BooksSection() {
   return (
     <section
       id="book"
-      className="py-20 md:py-32"
-      style={{ backgroundColor: "#FFFFFF", borderTop: "1px solid #E5E5E5" }}
+      className="pt-14 md:pt-20 pb-0"
+      style={{ backgroundColor: "#FFFFFF" }}
     >
       <div className="container">
         {/* Section header */}
@@ -93,7 +93,7 @@ export default function BooksSection() {
                 style={{
                   fontFamily: "'Inter', sans-serif",
                   fontSize: "0.8125rem",
-                  color: "#AAAAAA",
+                  color: "#666666",
                   letterSpacing: "0.04em",
                 }}
               >
@@ -132,7 +132,7 @@ export default function BooksSection() {
                 style={{
                   fontFamily: "'Inter', sans-serif",
                   fontSize: "0.875rem",
-                  color: "#AAAAAA",
+                  color: "#666666",
                   letterSpacing: "0.06em",
                 }}
               >
@@ -159,7 +159,7 @@ export default function BooksSection() {
                   fontSize: "0.75rem",
                   letterSpacing: "0.18em",
                   textTransform: "uppercase",
-                  color: "#AAAAAA",
+                  color: "#666666",
                   marginBottom: "0.75rem",
                 }}
               >
@@ -358,7 +358,7 @@ export default function BooksSection() {
 
         {/* Book quote */}
         <div
-          className="mt-16 border-t border-b py-14 md:py-16 text-center"
+          className="mt-14 md:mt-20 border-t border-b py-14 md:py-20 text-center"
           style={{ borderColor: "#E5E5E5" }}
         >
           <p

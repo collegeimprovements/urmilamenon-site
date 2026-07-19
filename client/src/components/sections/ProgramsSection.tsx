@@ -80,7 +80,7 @@ export default function ProgramsSection() {
   return (
     <section
       id="programs"
-      className="py-20 md:py-32"
+      className="py-14 md:py-20"
       style={{ backgroundColor: "#FAFAFA", borderTop: "1px solid #E5E5E5" }}
     >
       <div className="container">
@@ -237,13 +237,13 @@ export default function ProgramsSection() {
               </div>
               <div className="relative overflow-hidden">
                 <img
-                  src="/media/cuhk-classroom-full_377affdf.jpeg"
-                  alt="Urmila Menon teaching at CUHK — The Story Is More Complicated"
+                  src="/media/creative-wellness-workshop_4ab54e32.jpeg"
+                  alt="Creative Wellness Workshop participants holding the pages they made"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  style={{ objectPosition: "center 25%" }}
+                  style={{ objectPosition: "center 55%" }}
                 />
                 <div className="absolute inset-0 flex items-end p-2" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%)" }}>
-                  <span style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#FFFFFF", opacity: 0.9 }}>CUHK</span>
+                  <span style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#FFFFFF", opacity: 0.9 }}>Creative Wellness Workshop</span>
                 </div>
               </div>
               <div className="relative overflow-hidden">

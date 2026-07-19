@@ -4,6 +4,10 @@
   "main": "worker/index.ts",
   "compatibility_date": "2025-05-05",
   "compatibility_flags": ["nodejs_compat"],
+  // Versioned preview URLs (<alias|version>-urmilamenon-site.<subdomain>.workers.dev) for
+  // review before promoting. Production stays on the custom domains below.
+  "preview_urls": true,
+  "workers_dev": false,
   "routes": [
     { "pattern": "urmilamenon.com", "custom_domain": true },
     { "pattern": "www.urmilamenon.com", "custom_domain": true }

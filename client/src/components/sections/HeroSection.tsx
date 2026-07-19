@@ -148,7 +148,10 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col md:flex-row"
+      // pt matches the fixed header height (h-16 md:h-20). Without it the header
+      // sits on top of the portrait and, since the photo has no headroom, hides
+      // the top of her hair.
+      className="relative min-h-screen flex flex-col md:flex-row pt-16 md:pt-20"
       style={{ backgroundColor: "#FFFFFF" }}
     >
       {/* Portrait — left half */}
@@ -161,11 +164,14 @@ export default function HeroSection() {
         }}
       >
         <img
-          src="/media/corporate-000_9ede800e.jpg"
-          alt="Urmila Menon speaking on stage — Leadership in Action"
-          className="w-full h-full object-cover object-top"
+          src="/media/urmila-headshot-white-shirt_273b4b45.jpg"
+          alt="Urmila Menon — TEDx speaker, author and educator"
+          className="w-full h-full object-cover"
           style={{
             display: "block",
+            // The source photo has almost no headroom — anchor to the top so any
+            // vertical crop takes from the shirt, never the top of her head.
+            objectPosition: "center top",
             opacity: loaded ? 1 : 0,
             transition: "opacity 1000ms cubic-bezier(0.23,1,0.32,1)",
           }}

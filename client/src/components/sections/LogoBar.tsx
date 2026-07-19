@@ -7,42 +7,42 @@ const logos = [
   {
     name: "Multicultural Inclusion Network",
     src: "/media/logo-multicultural-inclusion-network_6080c496.jpg",
-    height: 56,
+    height: 84,
   },
   {
     name: "Hong Kong Academy",
     src: "/media/logo-hk-academy_6ce76ebd.png",
-    height: 62,
+    height: 92,
   },
   {
     name: "Women of Hong Kong",
     src: "/media/logo-women-of-hk_4d035b83.png",
-    height: 62,
+    height: 92,
   },
   {
     name: "Stamford American School Hong Kong",
     src: "/media/logo-stamford-hk-full_e199ae22.png",
-    height: 56,
+    height: 84,
   },
   {
     name: "South China Morning Post",
     src: "/media/logo-scmp_638446ca.png",
-    height: 62,
+    height: 92,
   },
   {
     name: "CUHK",
     src: "/media/logo-cuhk_dafdc6a6.png",
-    height: 62,
+    height: 92,
   },
   {
     name: "RTHK",
     src: "/media/logo-rthk_12f18f03.jpg",
-    height: 62,
+    height: 92,
   },
   {
     name: "Encompass HK",
     src: "/media/logo-encompass-hk_15811d1c.png",
-    height: 56,
+    height: 84,
   },
 ];
 
@@ -63,7 +63,7 @@ export default function LogoBar() {
               fontSize: "0.8rem",
               letterSpacing: "0.22em",
               textTransform: "uppercase",
-              color: "#AAAAAA",
+              color: "#666666",
             }}
           >
             Trusted by &amp; featured in
@@ -78,7 +78,7 @@ export default function LogoBar() {
                 style={{
                   height: `${logo.height}px`,
                   width: "auto",
-                  maxWidth: "200px",
+                  maxWidth: "280px",
                   objectFit: "contain",
                 }}
               />

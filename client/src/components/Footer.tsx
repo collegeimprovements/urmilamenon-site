@@ -40,7 +40,7 @@ export default function Footer() {
                 marginBottom: "1.25rem",
               }}
             >
-              TEDx Speaker · Author · Educator
+              TEDx Speaker · Author · Educator · Artist
             </div>
             <p
               style={{
@@ -110,11 +110,11 @@ export default function Footer() {
             </div>
             <ul className="flex flex-col gap-3">
               {[
-                { href: "#speaking", label: "Speaking" },
                 { href: "#book", label: "Color Coded" },
+                { href: "#speaking", label: "Speaking" },
                 { href: "#programs", label: "Programs" },
-                { href: "#about", label: "About" },
                 { href: "#media", label: "Media" },
+                { href: "#about", label: "About" },
                 { href: "#contact", label: "Contact" },
               ].map((link) => (
                 <li key={link.href}>
