@@ -97,8 +97,12 @@
     box-sizing: border-box;
   }
 
-  html {
-    scroll-behavior: smooth;
+  /* Scroll animation is motion nobody asked for, so it is opted *into* rather
+     than out of: browsers that match neither query get the plain jump. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
@@ -263,6 +267,18 @@
   .reveal.visible {
     opacity: 1;
     transform: translateY(0);
+  }
+
+  /* Keep the fade — it still signals "this section just arrived" — but drop the
+     travel, which is the part that triggers motion sickness. */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      transform: none;
+      transition: opacity 600ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .reveal.visible {
+      transform: none;
+    }
   }
 
   /* Red accent underline for headings */

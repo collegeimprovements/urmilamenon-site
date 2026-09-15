@@ -8,6 +8,7 @@
  */
 
 import { useState, useRef } from "react";
+import { scrollElementTo } from "@/lib/scroll";
 
 const testimonials = [
   {
@@ -93,7 +94,7 @@ export default function TestimonialsSection() {
     if (!carousel) return;
     const card = carousel.children[index] as HTMLElement;
     if (card) {
-      carousel.scrollTo({ left: card.offsetLeft - carousel.offsetLeft, behavior: "smooth" });
+      scrollElementTo(carousel, { left: card.offsetLeft - carousel.offsetLeft });
     }
     setActiveTestimonial(index);
   };

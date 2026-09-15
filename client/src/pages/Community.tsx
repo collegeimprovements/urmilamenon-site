@@ -2,8 +2,8 @@
  * Community — the Color Coded Community waitlist page (/community)
  *
  * This URL is printed on the launch graphics, so it has to stand on its own:
- * poster, the dates in real text (not just baked into the image), and the
- * Google Form both embedded and as a plain link out.
+ * poster, the dates in real text (not just baked into the image), and a direct
+ * route to the waitlist form (a new-tab link, not an embed — see lib/community.ts).
  *
  * Sections: Hero → Milestones → What this is → Waitlist form
  */

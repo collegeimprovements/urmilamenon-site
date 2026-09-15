@@ -11,6 +11,7 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { COMMUNITY_PATH } from "@/lib/community";
+import { scrollToSection, scrollToTop } from "@/lib/scroll";
 
 /** "#book" → "/#book", so the href resolves from any page even before JS runs. */
 const toHref = (href: string) => (href.startsWith("#") ? `/${href}` : href);
@@ -63,7 +64,7 @@ export default function Navigation() {
       return;
     }
 
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+    scrollToSection(href);
   };
 
   const handleHomeClick = () => {
@@ -72,7 +73,7 @@ export default function Navigation() {
       navigate("/");
       return;
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToTop();
   };
 
   return (

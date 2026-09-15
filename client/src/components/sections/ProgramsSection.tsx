@@ -8,6 +8,7 @@
 
 import { useEffect, useRef } from "react";
 import { useScrollReveal, useStaggerReveal } from "@/hooks/useScrollReveal";
+import { scrollToSection } from "@/lib/scroll";
 
 /* Shared CTA button style — stronger button treatment, consistent across all 4 cards */
 const ctaStyle: React.CSSProperties = {
@@ -30,7 +31,7 @@ function CtaLink({ href, children }: { href: string; children: React.ReactNode }
   return (
     <a
       href={href}
-      onClick={(e) => { e.preventDefault(); document.querySelector(href)?.scrollIntoView({ behavior: "smooth" }); }}
+      onClick={(e) => { e.preventDefault(); scrollToSection(href); }}
       style={ctaStyle}
       onMouseEnter={(e) => {
         const el = e.currentTarget as HTMLAnchorElement;

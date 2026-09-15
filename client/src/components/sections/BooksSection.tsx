@@ -273,7 +273,7 @@ export default function BooksSection() {
                     border: "1.5px solid #CC0000",
                     color: "#FFFFFF",
                     backgroundColor: "#CC0000",
-                    transition: "background-color 220ms cubic-bezier(0.23,1,0.32,1), color 220ms cubic-bezier(0.23,1,0.32,1), box-shadow 220ms cubic-bezier(0.23,1,0.32,1)",
+                    transition: "background-color 220ms cubic-bezier(0.23,1,0.32,1), color 220ms cubic-bezier(0.23,1,0.32,1), box-shadow 220ms cubic-bezier(0.23,1,0.32,1), transform 220ms cubic-bezier(0.23,1,0.32,1)",
                   }}
                   onMouseEnter={(e) => {
                     const el = e.currentTarget as HTMLAnchorElement;
@@ -286,6 +286,7 @@ export default function BooksSection() {
                     el.style.backgroundColor = "#CC0000";
                     el.style.color = "#FFFFFF";
                     el.style.boxShadow = "none";
+                    el.style.transform = "scale(1)";
                   }}
                   onMouseDown={(e) => {
                     (e.currentTarget as HTMLAnchorElement).style.transform = "scale(0.97)";
@@ -295,7 +296,7 @@ export default function BooksSection() {
                   }}
                 >
                   {link.label}
-                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" style={{ flexShrink: 0 }}>
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true" style={{ flexShrink: 0 }}>
                     <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </a>
@@ -340,7 +341,7 @@ export default function BooksSection() {
                   border: "1.5px solid #CC0000",
                   color: "#CC0000",
                   backgroundColor: "transparent",
-                  transition: "background-color 220ms cubic-bezier(0.23,1,0.32,1), color 220ms cubic-bezier(0.23,1,0.32,1), box-shadow 220ms cubic-bezier(0.23,1,0.32,1)",
+                  transition: "background-color 220ms cubic-bezier(0.23,1,0.32,1), color 220ms cubic-bezier(0.23,1,0.32,1), box-shadow 220ms cubic-bezier(0.23,1,0.32,1), transform 220ms cubic-bezier(0.23,1,0.32,1)",
                 }}
                 onMouseEnter={(e) => {
                   const el = e.currentTarget as HTMLAnchorElement;
@@ -353,6 +354,7 @@ export default function BooksSection() {
                   el.style.backgroundColor = "transparent";
                   el.style.color = "#CC0000";
                   el.style.boxShadow = "none";
+                  el.style.transform = "scale(1)";
                 }}
                 onMouseDown={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.transform = "scale(0.97)";
@@ -362,7 +364,7 @@ export default function BooksSection() {
                 }}
               >
                 Join the Waitlist
-                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" style={{ flexShrink: 0 }}>
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true" style={{ flexShrink: 0 }}>
                   <path d="M6 3h7v7M13 3L4 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </a>

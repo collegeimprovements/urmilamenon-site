@@ -7,6 +7,11 @@
 import { useLocation } from "wouter";
 import { COMMUNITY_PATH } from "@/lib/community";
 
+/** Urmila's LinkedIn — the social icon and the footer CTA both point here. */
+const LINKEDIN_URL =
+  "https://www.linkedin.com/in/urmila-menon?utm_source=share_via&utm_content=profile&utm_medium=member_ios";
+import { scrollToSection } from "@/lib/scroll";
+
 const footerLinks = [
   { href: "#book", label: "Color Coded" },
   { href: COMMUNITY_PATH, label: "Community" },
@@ -33,7 +38,7 @@ export default function Footer() {
       navigate(`/${href}`);
       return;
     }
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+    scrollToSection(href);
   };
 
   return (
@@ -82,7 +87,7 @@ export default function Footer() {
             <div className="flex gap-3 mt-6">
               {/* LinkedIn */}
               <a
-                href="https://www.linkedin.com/in/urmila-menon?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+                href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -207,7 +212,7 @@ export default function Footer() {
               ))}
             </div>
 
-            {/* Newsletter mini */}
+            {/* Connect */}
             <div
               className="border-t pt-6"
               style={{ borderColor: "rgba(255,255,255,0.08)" }}
@@ -225,59 +230,34 @@ export default function Footer() {
               >
                 Connect on LinkedIn
               </div>
-              <form
-                className="flex"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const input = e.currentTarget.querySelector("input") as HTMLInputElement;
-                  if (input.value) {
-                    input.value = "";
-                    import("sonner").then(({ toast }) =>
-                      toast.success("You're subscribed to Connect on LinkedIn!")
-                    );
-                  }
+              {/* This was an email field with a "Join" button that discarded the
+                  address and toasted "You're subscribed!" — nothing was stored or
+                  sent anywhere. Replaced with the link it was always pretending to
+                  be. If a real mailing list is wanted, it needs somewhere for the
+                  addresses to go first. */}
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2"
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontWeight: 600,
+                  fontSize: "0.625rem",
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  backgroundColor: "#0A66C2",
+                  color: "#FFFFFF",
+                  textDecoration: "none",
+                  padding: "0.5rem 1rem",
+                  transition: "background-color 180ms",
                 }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#084E96")}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#0A66C2")}
               >
-                <input
-                  type="email"
-                  required
-                  placeholder="your@email.com"
-                  style={{
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: "0.8125rem",
-                    backgroundColor: "rgba(255,255,255,0.06)",
-                    border: "1px solid rgba(255,255,255,0.1)",
-                    borderRight: "none",
-                    color: "#FFFFFF",
-                    padding: "0.5rem 0.875rem",
-                    flex: 1,
-                    outline: "none",
-                    borderRadius: 0,
-                    minWidth: 0,
-                  }}
-                />
-                <button
-                  type="submit"
-                  style={{
-                    fontFamily: "'Inter', sans-serif",
-                    fontWeight: 600,
-                    fontSize: "0.625rem",
-                    letterSpacing: "0.12em",
-                    textTransform: "uppercase",
-                    backgroundColor: "#CC0000",
-                    color: "#FFFFFF",
-                    border: "none",
-                    padding: "0.5rem 1rem",
-                    flexShrink: 0,
-                    cursor: "pointer",
-                    transition: "background-color 180ms",
-                  }}
-                  onMouseEnter={(e) => ((e.currentTarget as HTMLButtonElement).style.backgroundColor = "#AA0000")}
-                  onMouseLeave={(e) => ((e.currentTarget as HTMLButtonElement).style.backgroundColor = "#CC0000")}
-                >
-                  Join
-                </button>
-              </form>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style={{ flexShrink: 0 }}><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                Follow Urmila
+              </a>
             </div>
           </div>
         </div>

@@ -6,6 +6,7 @@
  */
 
 import { useScrollReveal, useStaggerReveal } from "@/hooks/useScrollReveal";
+import { scrollToSection } from "@/lib/scroll";
 
 const keynotes = [
   {
@@ -235,7 +236,7 @@ export default function SpeakingSection() {
               </div>
               <a
                 href="#contact"
-                onClick={(e) => { e.preventDefault(); document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" }); }}
+                onClick={(e) => { e.preventDefault(); scrollToSection("#contact"); }}
                 style={{
                   fontFamily: "'Inter', sans-serif",
                   fontWeight: 600,
@@ -350,7 +351,7 @@ export default function SpeakingSection() {
             <div className="mt-8">
               <a
                 href="#contact"
-                onClick={(e) => { e.preventDefault(); document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" }); }}
+                onClick={(e) => { e.preventDefault(); scrollToSection("#contact"); }}
                 className="btn-red"
               >
                 Invite Urmila to Speak

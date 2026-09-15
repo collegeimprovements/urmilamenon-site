@@ -7,6 +7,7 @@
 
 import React from "react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { scrollToSection } from "@/lib/scroll";
 
 const identities: { role: string; description: React.ReactNode }[] = [
   {
@@ -296,14 +297,14 @@ export default function AboutSection() {
             <div className="flex flex-wrap gap-4 pt-2">
               <a
                 href="#contact"
-                onClick={(e) => { e.preventDefault(); document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" }); }}
+                onClick={(e) => { e.preventDefault(); scrollToSection("#contact"); }}
                 className="btn-red"
               >
                 Work with Urmila
               </a>
               <a
                 href="#speaking"
-                onClick={(e) => { e.preventDefault(); document.querySelector("#speaking")?.scrollIntoView({ behavior: "smooth" }); }}
+                onClick={(e) => { e.preventDefault(); scrollToSection("#speaking"); }}
                 className="btn-outline"
               >
                 View Keynotes

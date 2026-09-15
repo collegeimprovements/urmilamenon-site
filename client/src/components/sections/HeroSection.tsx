@@ -6,6 +6,7 @@
  */
 
 import { useEffect, useRef, useState } from "react";
+import { scrollToSection } from "@/lib/scroll";
 
 const speakerKits = [
   {
@@ -308,7 +309,7 @@ export default function HeroSection() {
               href="#contact"
               onClick={(e) => {
                 e.preventDefault();
-                document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
+                scrollToSection("#contact");
               }}
               className="btn-red"
             >
@@ -318,7 +319,7 @@ export default function HeroSection() {
               href="#book"
               onClick={(e) => {
                 e.preventDefault();
-                document.querySelector("#book")?.scrollIntoView({ behavior: "smooth" });
+                scrollToSection("#book");
               }}
               className="btn-outline"
             >
