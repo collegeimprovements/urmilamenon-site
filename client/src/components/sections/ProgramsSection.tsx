@@ -178,13 +178,15 @@ export default function ProgramsSection() {
               (e.currentTarget as HTMLDivElement).style.boxShadow = "none";
             }}
           >
-            {/* Hero image — CUHK workshop */}
+            {/* Hero image — "The Hidden Pattern: How We Speak" session.
+                Already cropped to 16:9 at ~2x the rendered width, so object-cover
+                has nothing to trim and the framing holds at every breakpoint. */}
             <div className="relative overflow-hidden" style={{ aspectRatio: "16/9" }}>
               <img
-                src="/media/cuhk-workshop-cropped_81c59356.jpeg"
-                alt="Urmila Menon leading a workshop with students"
+                src="/media/hidden-pattern-workshop_7eaf5b3f.jpeg"
+                alt="Urmila Menon presenting “The Hidden Pattern — How We Speak” to a seated workshop audience"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                style={{ objectPosition: "right 15%" }}
+                style={{ objectPosition: "center center" }}
               />
               <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 60%)" }} />
               <div className="absolute bottom-4 left-5">

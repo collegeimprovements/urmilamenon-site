@@ -20,6 +20,13 @@ const testimonials = [
   },
   {
     quote:
+      "Urmila brought her own experiences and stories into the conversation in a way that felt natural and relatable, while engaging well with the audience and their questions.",
+    name: "Binu Balan",
+    title: "Founder & Director",
+    org: "B.Connected Pte Ltd",
+  },
+  {
+    quote:
       "This was more than a talk; it initiated a meaningful and ongoing conversation. One our students are privileged to engage in, and our school is proud to host. It meaningfully advances identity, self-awareness, growth, and kindness in education.",
     name: "Chris Llewellyn",
     title: "Middle School Principal",

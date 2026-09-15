@@ -63,9 +63,17 @@ const keynotes = [
   },
 ];
 
-const engagements = [
+const engagements: { event: string; detail?: string; topic: string }[] = [
   { event: "TEDx HKUST", topic: "The Misfit Advantage" },
   { event: "Vodafone", topic: "Session on Intersectionality and Belonging" },
+  {
+    event: "EGN Leadership Network",
+    // Singapore, Malaysia and Indonesia chapters — kept on the event line so the
+    // topic line stays a single readable sentence.
+    detail: "Singapore · Malaysia · Indonesia",
+    topic:
+      "Leadership Communication in the Age of AI — using storytelling to build trust, connection and influence",
+  },
   { event: "Women of Hong Kong", topic: "Women's Day Panel — Framing Us" },
   { event: "Green Women Festival", topic: "Closing Keynote: The Misfit Advantage" },
   { event: "Stamford American School", topic: "Closing Keynote: The Misfit Advantage" },
@@ -331,15 +339,35 @@ export default function SpeakingSection() {
                       fontSize: "1rem",
                       color: "#2D2D2D",
                       marginBottom: "0.125rem",
+                      // Flex + gap rather than a margin so the region sits flush left
+                      // on its own line when it wraps at narrow widths
+                      display: "flex",
+                      flexWrap: "wrap",
+                      alignItems: "baseline",
+                      columnGap: "0.5rem",
                     }}
                   >
                     {eng.event}
+                    {eng.detail && (
+                      <span
+                        style={{
+                          fontWeight: 500,
+                          fontSize: "0.8125rem",
+                          color: "#AAAAAA",
+                          letterSpacing: "0.04em",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {eng.detail}
+                      </span>
+                    )}
                   </div>
                   <div
                     style={{
                       fontFamily: "'Inter', sans-serif",
                       fontSize: "0.9375rem",
                       color: "#888888",
+                      lineHeight: 1.5,
                     }}
                   >
                     {eng.topic}

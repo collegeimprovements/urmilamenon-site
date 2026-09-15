@@ -5,7 +5,30 @@
  * Light-gray background separates it from the white LogoBar and Speaking sections.
  */
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
+
+/* Speaker icons for the per-clip sound toggle */
+function SpeakerIcon({ muted }: { muted: boolean }) {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M11 5 6 9H3v6h3l5 4V5Z"
+        fill="currentColor"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      {muted ? (
+        <path d="m16 9 5 6m0-6-5 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      ) : (
+        <>
+          <path d="M15.5 8.5a4.5 4.5 0 0 1 0 7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 const speakingHighlights = [
   {
@@ -93,16 +116,29 @@ const speakingHighlights = [
 
 export default function SpeakingHighlightsSection() {
   const highlightsGridRef = useRef<HTMLDivElement>(null);
+  const videoRefs = useRef<Record<number, HTMLVideoElement | null>>({});
+  // Browsers refuse to autoplay video with audio, so every clip starts muted and
+  // the viewer turns sound on. Only one clip is ever audible at a time.
+  const [soundOnIndex, setSoundOnIndex] = useState<number | null>(null);
 
-  // IntersectionObserver autoplay — works on iOS Safari, where autoPlay alone can stall
+  const toggleSound = (index: number) =>
+    setSoundOnIndex((current) => (current === index ? null : index));
+
+  // IntersectionObserver autoplay — works on iOS Safari, where autoPlay alone can stall.
+  // Scrolling an audible clip out of view also mutes it, so sound never trails the viewer.
   useEffect(() => {
     const grid = highlightsGridRef.current;
     if (!grid) return;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          const video = entry.target as HTMLVideoElement;
           if (entry.isIntersecting) {
-            (entry.target as HTMLVideoElement).play().catch(() => {});
+            video.play().catch(() => {});
+          } else {
+            setSoundOnIndex((current) =>
+              current !== null && videoRefs.current[current] === video ? null : current
+            );
           }
         });
       },
@@ -114,6 +150,19 @@ export default function SpeakingHighlightsSection() {
     });
     return () => observer.disconnect();
   }, []);
+
+  // React does not reliably reflect the `muted` prop onto the element, so drive it directly
+  useEffect(() => {
+    Object.entries(videoRefs.current).forEach(([key, video]) => {
+      if (!video) return;
+      const audible = soundOnIndex === Number(key);
+      video.muted = !audible;
+      if (audible) {
+        video.volume = 1;
+        video.play().catch(() => {});
+      }
+    });
+  }, [soundOnIndex]);
 
   return (
     <section
@@ -130,16 +179,32 @@ export default function SpeakingHighlightsSection() {
             letterSpacing: "0.18em",
             textTransform: "uppercase",
             color: "#666666",
-            marginBottom: "1rem",
+            marginBottom: "0.625rem",
           }}
         >
           Speaking Highlights
+        </div>
+        <div
+          className="flex items-center gap-2 mb-4"
+          style={{
+            fontFamily: "'Inter', sans-serif",
+            fontSize: "0.8125rem",
+            color: "#888888",
+          }}
+        >
+          <span style={{ color: "#CC0000", display: "inline-flex" }}>
+            <SpeakerIcon muted={false} />
+          </span>
+          Clips start muted — tap any clip to turn the sound on.
         </div>
         <div ref={highlightsGridRef} className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {speakingHighlights.map((item, i) => (
             <div key={i} className="relative overflow-hidden group" style={{ aspectRatio: "3/4" }}>
               {item.type === "video" ? (
                 <video
+                  ref={(el) => {
+                    videoRefs.current[i] = el;
+                  }}
                   src={item.src}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   autoPlay
@@ -185,6 +250,42 @@ export default function SpeakingHighlightsSection() {
                   {item.title}
                 </div>
               </div>
+
+              {/* Whole tile is the sound toggle, with a speaker badge as the affordance */}
+              {item.type === "video" && (
+                <button
+                  type="button"
+                  onClick={() => toggleSound(i)}
+                  aria-pressed={soundOnIndex === i}
+                  aria-label={
+                    soundOnIndex === i
+                      ? `Mute the ${item.label} clip`
+                      : `Turn on sound for the ${item.label} clip`
+                  }
+                  className="absolute inset-0"
+                  style={{
+                    background: "transparent",
+                    border: "none",
+                    padding: 0,
+                    cursor: "pointer",
+                  }}
+                >
+                  <span
+                    className="absolute top-3 right-3 flex items-center justify-center transition-colors duration-200"
+                    style={{
+                      width: "2rem",
+                      height: "2rem",
+                      borderRadius: "999px",
+                      backgroundColor:
+                        soundOnIndex === i ? "#CC0000" : "rgba(0,0,0,0.55)",
+                      color: "#FFFFFF",
+                      backdropFilter: "blur(2px)",
+                    }}
+                  >
+                    <SpeakerIcon muted={soundOnIndex !== i} />
+                  </span>
+                </button>
+              )}
             </div>
           ))}
         </div>
