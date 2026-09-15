@@ -1,0 +1,5 @@
+# urmilamenon.com — everything here is public.
+User-agent: *
+Allow: /
+
+Sitemap: https://urmilamenon.com/sitemap.xml

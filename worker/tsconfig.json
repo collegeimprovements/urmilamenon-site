@@ -1,0 +1,15 @@
+{
+  // The Worker runs on workerd, not in a browser: it needs the Cloudflare
+  // runtime globals (HTMLRewriter, cloudflare:email) and must NOT see the DOM
+  // lib, which would let browser-only APIs typecheck here by accident.
+  //
+  // worker-configuration.d.ts is generated from wrangler.jsonc by `npm run
+  // types` — rerun it after changing bindings.
+  "extends": "../tsconfig.json",
+  "include": ["./**/*", "../worker-configuration.d.ts"],
+  "compilerOptions": {
+    "types": [],
+    "lib": ["esnext"],
+    "tsBuildInfoFile": "../node_modules/typescript/tsbuildinfo.worker"
+  }
+}

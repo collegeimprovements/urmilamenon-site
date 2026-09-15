@@ -153,6 +153,11 @@ function withCommunityMeta(response: Response): Response {
         el.setInnerContent(COMMUNITY_META.title);
       },
     })
+    .on('link[rel="canonical"]', {
+      element(el) {
+        el.setAttribute("href", COMMUNITY_META.url);
+      },
+    })
     .on("meta", {
       element(el) {
         const key = el.getAttribute("property") || el.getAttribute("name");
