@@ -124,12 +124,89 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
   return json({ ok: true });
 }
 
+/**
+ * The site is a single-page app served from one index.html, so every route
+ * inherits the home page's <title> and social card. WhatsApp, Instagram and
+ * LinkedIn don't run JavaScript, which means a shared /community link would
+ * preview as the generic site card.
+ *
+ * Fix: rewrite the head tags for /community on the way out. HTMLRewriter is a
+ * streaming pass — no measurable latency, and the HTML is served from cache as
+ * usual. /community must be listed in `run_worker_first` (wrangler.jsonc) for
+ * the Worker to see the request at all.
+ */
+const COMMUNITY_META = {
+  title: "Color Coded Community — Urmila Menon",
+  description:
+    "A community for women to become the author of their own life. Inspired by Color Coded by Urmila Menon. Launching August 2026 — join the waitlist.",
+  url: "https://urmilamenon.com/community",
+  image: "https://urmilamenon.com/media/color-coded-community_77bbbc61.jpg",
+  imageWidth: "1080",
+  imageHeight: "1350",
+  imageAlt: "Color Coded Community — launching August 2026, founded by Urmila Menon",
+};
+
+function withCommunityMeta(response: Response): Response {
+  return new HTMLRewriter()
+    .on("title", {
+      element(el) {
+        el.setInnerContent(COMMUNITY_META.title);
+      },
+    })
+    .on("meta", {
+      element(el) {
+        const key = el.getAttribute("property") || el.getAttribute("name");
+        if (!key) return;
+
+        switch (key) {
+          case "description":
+          case "og:description":
+          case "twitter:description":
+            el.setAttribute("content", COMMUNITY_META.description);
+            break;
+          case "og:title":
+          case "twitter:title":
+            el.setAttribute("content", COMMUNITY_META.title);
+            break;
+          case "og:url":
+            el.setAttribute("content", COMMUNITY_META.url);
+            break;
+          case "og:image":
+          case "twitter:image":
+            el.setAttribute("content", COMMUNITY_META.image);
+            break;
+          case "og:image:width":
+            el.setAttribute("content", COMMUNITY_META.imageWidth);
+            break;
+          case "og:image:height":
+            el.setAttribute("content", COMMUNITY_META.imageHeight);
+            break;
+          case "og:image:alt":
+            el.setAttribute("content", COMMUNITY_META.imageAlt);
+            break;
+        }
+      },
+    })
+    .transform(response);
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+
     if (url.pathname === "/api/contact") {
       return handleContact(request, env);
     }
+
+    if (url.pathname === "/community" || url.pathname === "/community/") {
+      const response = await env.ASSETS.fetch(request);
+      // Only rewrite the SPA shell — never a redirect or an error page.
+      if (!response.headers.get("content-type")?.includes("text/html")) {
+        return response;
+      }
+      return withCommunityMeta(response);
+    }
+
     // Everything else is served by static assets (see run_worker_first in wrangler.jsonc).
     return env.ASSETS.fetch(request);
   },

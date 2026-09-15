@@ -115,6 +115,12 @@
     line-height: 1.1;
   }
 
+  /* The header is fixed (h-16 / h-20), so anchor jumps would otherwise land with
+     the section heading tucked underneath it. */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
   p {
     font-family: var(--font-body);
     color: var(--gray);

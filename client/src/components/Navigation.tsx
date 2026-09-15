@@ -1,14 +1,27 @@
 /**
  * Navigation — Urmila Menon
  * White background, crimson red CTA "Book Urmila"
- * Nav: Home · Speaking · Programs · Book · About · Contact
+ * Nav: Book · Community · Speaking · Programs · About · Contact
+ *
+ * Links are of two kinds: "#section" anchors that live on the home page, and
+ * "/route" links to standalone pages. From a standalone page an anchor has no
+ * target to scroll to, so it routes back home with the hash instead.
  */
 
 import { useState, useEffect } from "react";
+import { useLocation } from "wouter";
+import { COMMUNITY_PATH } from "@/lib/community";
 
-// Order mirrors the on-page section order so anchor jumps always move forward.
+/** "#book" → "/#book", so the href resolves from any page even before JS runs. */
+const toHref = (href: string) => (href.startsWith("#") ? `/${href}` : href);
+
+const isActive = (href: string, location: string) =>
+  !href.startsWith("#") && location === href;
+
+// Hash entries stay in on-page section order so anchor jumps always move forward.
 const navLinks = [
   { href: "#book", label: "Book" },
+  { href: COMMUNITY_PATH, label: "Community" },
   { href: "#speaking", label: "Speaking" },
   { href: "#programs", label: "Programs" },
   { href: "#about", label: "About" },
@@ -18,6 +31,7 @@ const navLinks = [
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [location, navigate] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
@@ -25,10 +39,40 @@ export default function Navigation() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // The mobile menu is a fixed full-screen overlay; without this the page behind
+  // it still scrolls under your finger.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [menuOpen]);
+
   const handleNavClick = (href: string) => {
     setMenuOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+
+    if (!href.startsWith("#")) {
+      if (location !== href) navigate(href);
+      return;
+    }
+
+    if (location !== "/") {
+      navigate(`/${href}`);
+      return;
+    }
+
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const handleHomeClick = () => {
+    setMenuOpen(false);
+    if (location !== "/") {
+      navigate("/");
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -46,8 +90,8 @@ export default function Navigation() {
           <nav className="flex items-center justify-between h-16 md:h-20">
             {/* Logo / Wordmark */}
             <a
-              href="#"
-              onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+              href="/"
+              onClick={(e) => { e.preventDefault(); handleHomeClick(); }}
               className="flex flex-col leading-none"
               aria-label="Urmila Menon — Home"
             >
@@ -82,31 +126,33 @@ export default function Navigation() {
             <ul className="hidden md:flex items-center gap-8">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <button
-                    onClick={() => handleNavClick(link.href)}
+                  {/* Real hrefs, so these are crawlable and cmd-clickable; the
+                      handler takes over for the smooth in-page scroll. */}
+                  <a
+                    href={toHref(link.href)}
+                    onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
                     style={{
                       fontFamily: "'Inter', sans-serif",
                       fontWeight: 500,
                       fontSize: "0.8125rem",
                       letterSpacing: "0.08em",
                       textTransform: "uppercase",
-                      color: "#444444",
+                      color: isActive(link.href, location) ? "#CC0000" : "#444444",
+                      textDecoration: "none",
                       transition: "color 180ms",
-                      background: "none",
-                      border: "none",
                     }}
-                    onMouseEnter={(e) => ((e.currentTarget as HTMLButtonElement).style.color = "#CC0000")}
-                    onMouseLeave={(e) => ((e.currentTarget as HTMLButtonElement).style.color = "#444444")}
+                    onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#CC0000")}
+                    onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = isActive(link.href, location) ? "#CC0000" : "#444444")}
                   >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
 
             {/* Desktop CTA */}
             <a
-              href="#contact"
+              href="/#contact"
               onClick={(e) => { e.preventDefault(); handleNavClick("#contact"); }}
               className="hidden md:inline-flex items-center gap-2"
               style={{
@@ -158,6 +204,8 @@ export default function Navigation() {
           backgroundColor: "#FFFFFF",
           opacity: menuOpen ? 1 : 0,
           pointerEvents: menuOpen ? "all" : "none",
+          // Without this the closed menu's links stay in the tab order.
+          visibility: menuOpen ? "visible" : "hidden",
         }}
       >
         <div className="flex flex-col items-center justify-center flex-1 gap-6">
@@ -170,23 +218,23 @@ export default function Navigation() {
             </div>
           </div>
           {navLinks.map((link) => (
-            <button
+            <a
               key={link.href}
-              onClick={() => handleNavClick(link.href)}
+              href={toHref(link.href)}
+              onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
               style={{
                 fontFamily: "'Playfair Display', serif",
                 fontSize: "2rem",
                 fontWeight: 400,
-                color: "#2D2D2D",
-                background: "none",
-                border: "none",
+                color: isActive(link.href, location) ? "#CC0000" : "#2D2D2D",
+                textDecoration: "none",
               }}
             >
               {link.label}
-            </button>
+            </a>
           ))}
           <a
-            href="#contact"
+            href="/#contact"
             onClick={(e) => { e.preventDefault(); handleNavClick("#contact"); setMenuOpen(false); }}
             style={{
               fontFamily: "'Inter', sans-serif",

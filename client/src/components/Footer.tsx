@@ -4,10 +4,36 @@
  * Name as brand, navigation, contact, social, copyright
  */
 
+import { useLocation } from "wouter";
+import { COMMUNITY_PATH } from "@/lib/community";
+
+const footerLinks = [
+  { href: "#book", label: "Color Coded" },
+  { href: COMMUNITY_PATH, label: "Community" },
+  { href: "#speaking", label: "Speaking" },
+  { href: "#programs", label: "Programs" },
+  { href: "#media", label: "Media" },
+  { href: "#about", label: "About" },
+  { href: "#contact", label: "Contact" },
+];
+
+/** "#book" → "/#book", so the href works from any page even before JS runs. */
+const toHref = (href: string) => (href.startsWith("#") ? `/${href}` : href);
+
 export default function Footer() {
+  const [location, navigate] = useLocation();
+
+  // Same two link kinds as the header: home-page anchors and standalone routes.
   const handleNavClick = (href: string) => {
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (!href.startsWith("#")) {
+      if (location !== href) navigate(href);
+      return;
+    }
+    if (location !== "/") {
+      navigate(`/${href}`);
+      return;
+    }
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -109,31 +135,23 @@ export default function Footer() {
               Navigate
             </div>
             <ul className="flex flex-col gap-3">
-              {[
-                { href: "#book", label: "Color Coded" },
-                { href: "#speaking", label: "Speaking" },
-                { href: "#programs", label: "Programs" },
-                { href: "#media", label: "Media" },
-                { href: "#about", label: "About" },
-                { href: "#contact", label: "Contact" },
-              ].map((link) => (
+              {footerLinks.map((link) => (
                 <li key={link.href}>
-                  <button
-                    onClick={() => handleNavClick(link.href)}
+                  <a
+                    href={toHref(link.href)}
+                    onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
                     style={{
                       fontFamily: "'Inter', sans-serif",
                       fontSize: "0.875rem",
                       color: "rgba(255,255,255,0.5)",
-                      background: "none",
-                      border: "none",
-                      padding: 0,
+                      textDecoration: "none",
                       transition: "color 180ms",
                     }}
-                    onMouseEnter={(e) => ((e.currentTarget as HTMLButtonElement).style.color = "#FFFFFF")}
-                    onMouseLeave={(e) => ((e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,0.5)")}
+                    onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#FFFFFF")}
+                    onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "rgba(255,255,255,0.5)")}
                   >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -277,21 +295,29 @@ export default function Footer() {
           >
             © {new Date().getFullYear()} Urmila Menon. All rights reserved.
           </p>
+          {/* Real destinations only — these were href="#" placeholders that went nowhere. */}
           <div className="flex gap-5">
-            {["Privacy Policy", "Terms", "Press Kit"].map((item) => (
+            {[
+              { label: "Press Kit", href: "/media/UrmilaMenonCorporateSpeakerPage_255f7cd8.pdf", external: true },
+              { label: "Join the Community", href: COMMUNITY_PATH, external: false },
+            ].map((item) => (
               <a
-                key={item}
-                href="#"
+                key={item.label}
+                href={item.href}
+                {...(item.external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : { onClick: (e: React.MouseEvent) => { e.preventDefault(); handleNavClick(item.href); } })}
                 style={{
                   fontFamily: "'Inter', sans-serif",
                   fontSize: "0.75rem",
                   color: "rgba(255,255,255,0.25)",
+                  textDecoration: "none",
                   transition: "color 180ms",
                 }}
                 onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "rgba(255,255,255,0.6)")}
                 onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "rgba(255,255,255,0.25)")}
               >
-                {item}
+                {item.label}
               </a>
             ))}
           </div>

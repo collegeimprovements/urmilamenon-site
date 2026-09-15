@@ -7,14 +7,23 @@
  */
 
 import { useEffect, useRef } from "react";
+import { useLocation } from "wouter";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import {
+  COMMUNITY_FORM_URL,
+  COMMUNITY_MILESTONES,
+  COMMUNITY_PATH,
+  trackWaitlistClick,
+} from "@/lib/community";
 
 export default function BooksSection() {
   const headingRef = useScrollReveal(0.2) as React.RefObject<HTMLDivElement>;
   const bookRef = useScrollReveal(0.1) as React.RefObject<HTMLDivElement>;
   const textRef = useScrollReveal(0.15) as React.RefObject<HTMLDivElement>;
   const launchRef = useScrollReveal(0.15) as React.RefObject<HTMLDivElement>;
+  const communityRef = useScrollReveal(0.15) as React.RefObject<HTMLDivElement>;
   const launchVideoRef = useRef<HTMLVideoElement>(null);
+  const [, navigate] = useLocation();
 
   useEffect(() => {
     const vid = launchVideoRef.current;
@@ -293,6 +302,71 @@ export default function BooksSection() {
               ))}
               </div>
             </div>
+
+            {/* Community waitlist — the same Google Form as /community, offered
+                right beside the buy links. Outlined so it reads as a different
+                kind of action from "buy the book". */}
+            <div className="flex flex-col gap-3 pt-2">
+              <span
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontWeight: 600,
+                  fontSize: "0.75rem",
+                  letterSpacing: "0.16em",
+                  textTransform: "uppercase",
+                  color: "#888888",
+                  display: "block",
+                }}
+              >
+                Join the community:
+              </span>
+              <a
+                href={COMMUNITY_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWaitlistClick("home-book-buylinks")}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  alignSelf: "flex-start",
+                  gap: "0.375rem",
+                  padding: "0.625rem 1.375rem",
+                  fontSize: "0.875rem",
+                  fontFamily: "'Inter', sans-serif",
+                  fontWeight: 600,
+                  letterSpacing: "0.1em",
+                  textTransform: "uppercase",
+                  textDecoration: "none",
+                  border: "1.5px solid #CC0000",
+                  color: "#CC0000",
+                  backgroundColor: "transparent",
+                  transition: "background-color 220ms cubic-bezier(0.23,1,0.32,1), color 220ms cubic-bezier(0.23,1,0.32,1), box-shadow 220ms cubic-bezier(0.23,1,0.32,1)",
+                }}
+                onMouseEnter={(e) => {
+                  const el = e.currentTarget as HTMLAnchorElement;
+                  el.style.backgroundColor = "#CC0000";
+                  el.style.color = "#FFFFFF";
+                  el.style.boxShadow = "0 4px 18px rgba(204,0,0,0.35)";
+                }}
+                onMouseLeave={(e) => {
+                  const el = e.currentTarget as HTMLAnchorElement;
+                  el.style.backgroundColor = "transparent";
+                  el.style.color = "#CC0000";
+                  el.style.boxShadow = "none";
+                }}
+                onMouseDown={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.transform = "scale(0.97)";
+                }}
+                onMouseUp={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.transform = "scale(1)";
+                }}
+              >
+                Join the Waitlist
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" style={{ flexShrink: 0 }}>
+                  <path d="M6 3h7v7M13 3L4 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -351,6 +425,98 @@ export default function BooksSection() {
                 <div style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: "0.75rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "#FFFFFF", opacity: 0.85 }}>
                   The community that showed up
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Color Coded Community — waitlist teaser. Text-only on purpose: the
+            poster lives on /community so the home page carries no extra weight. */}
+        <div
+          ref={communityRef as any}
+          className="mt-20 pt-16 border-t"
+          style={{ borderColor: "#E5E5E5" }}
+        >
+          <div
+            className="px-6 py-10 md:px-12 md:py-14"
+            style={{ backgroundColor: "#F7F7F7", borderLeft: "4px solid #CC0000" }}
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7">
+                <div className="section-label mb-4">Something New Is Coming</div>
+                <h3
+                  style={{
+                    fontFamily: "'Playfair Display', Georgia, serif",
+                    fontWeight: 600,
+                    fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
+                    color: "#2D2D2D",
+                    lineHeight: 1.15,
+                  }}
+                >
+                  The Color Coded
+                  <span style={{ color: "#CC0000" }}> Community.</span>
+                </h3>
+                <p
+                  style={{
+                    fontFamily: "'Inter', sans-serif",
+                    fontSize: "1.0625rem",
+                    color: "#555555",
+                    lineHeight: 1.8,
+                    marginTop: "1rem",
+                    maxWidth: "48ch",
+                  }}
+                >
+                  A community for women to become the author of their own life. The
+                  waitlist is open now.
+                </p>
+              </div>
+
+              <div className="lg:col-span-5 flex flex-col gap-6">
+                <dl className="flex flex-col gap-3">
+                  {COMMUNITY_MILESTONES.map((milestone) => (
+                    <div key={milestone.label} className="flex items-baseline justify-between gap-4 border-b pb-2" style={{ borderColor: "#E0E0E0" }}>
+                      <dt
+                        style={{
+                          fontFamily: "'Inter', sans-serif",
+                          fontWeight: 600,
+                          fontSize: "0.6875rem",
+                          letterSpacing: "0.16em",
+                          textTransform: "uppercase",
+                          color: "#888888",
+                        }}
+                      >
+                        {milestone.label}
+                      </dt>
+                      <dd
+                        style={{
+                          fontFamily: "'Inter', sans-serif",
+                          fontWeight: 600,
+                          fontSize: "0.9375rem",
+                          color: "#CC0000",
+                          textAlign: "right",
+                        }}
+                      >
+                        {milestone.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <a
+                  href={COMMUNITY_PATH}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    trackWaitlistClick("home-book-section");
+                    navigate(COMMUNITY_PATH);
+                  }}
+                  className="btn-red"
+                  style={{ alignSelf: "flex-start", textDecoration: "none" }}
+                >
+                  Join the Waitlist
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </a>
               </div>
             </div>
           </div>
