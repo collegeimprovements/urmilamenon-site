@@ -30,7 +30,18 @@ function SpeakerIcon({ muted }: { muted: boolean }) {
   );
 }
 
-const speakingHighlights = [
+type Highlight = {
+  type: "photo" | "video";
+  src: string;
+  alt: string;
+  label: string;
+  title: string;
+  objectPosition: string;
+  /** Clip carries no audio track, so it gets no sound control */
+  silent?: boolean;
+};
+
+const speakingHighlights: Highlight[] = [
   {
     // 1. TEDx full-body with people in background — strong opener
     type: "photo",
@@ -102,6 +113,8 @@ const speakingHighlights = [
     label: "Green Women Festival · Reel",
     title: "Event highlights",
     objectPosition: "center center",
+    // This reel was exported without an audio track — no sound control for it
+    silent: true,
   },
   {
     // 9. IYACC Adjudicator — Urmila smiling in front of IYACC banner
@@ -195,7 +208,7 @@ export default function SpeakingHighlightsSection() {
           <span style={{ color: "#CC0000", display: "inline-flex" }}>
             <SpeakerIcon muted={false} />
           </span>
-          Clips start muted — tap any clip to turn the sound on.
+          Clips start muted — tap a clip to turn the sound on.
         </div>
         <div ref={highlightsGridRef} className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {speakingHighlights.map((item, i) => (
@@ -251,8 +264,9 @@ export default function SpeakingHighlightsSection() {
                 </div>
               </div>
 
-              {/* Whole tile is the sound toggle, with a speaker badge as the affordance */}
-              {item.type === "video" && (
+              {/* Whole tile is the sound toggle, with a speaker badge as the affordance.
+                  Clips with no audio track get no control rather than a dead one. */}
+              {item.type === "video" && !item.silent && (
                 <button
                   type="button"
                   onClick={() => toggleSound(i)}
