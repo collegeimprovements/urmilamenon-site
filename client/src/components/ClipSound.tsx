@@ -1,19 +1,22 @@
 /**
  * ClipSound — the sound control laid over a video clip.
  *
- * Covers the whole clip, so the clip itself is the control: a mouse hovering it
- * turns the sound on and leaving turns it off, while a tap (or click, or
- * Enter/Space) toggles it. A speaker badge in the corner shows which state it
- * is in. Render it last inside the clip's `relative` container so it sits above
- * any caption overlays. Coordination between clips lives in lib/clipSound.ts.
+ * Covers the whole clip, so the clip itself is the control: tapping or clicking
+ * it turns sound on for it, or off for every clip if it's the one playing aloud,
+ * and hovering it with a mouse gives it the sound. A speaker badge in the corner
+ * shows the state. Render it last inside the clip's `relative` container so it
+ * sits above any caption overlays. Which clip is audible is decided in
+ * lib/clipSound.ts.
  */
 
-import { useState, useSyncExternalStore, type RefObject } from "react";
+import { useEffect, useSyncExternalStore, type RefObject } from "react";
 import {
-  canPlayClipSound,
-  getAudibleClip,
-  setAudibleClip,
+  getClipSoundState,
+  hoverClip,
+  registerClip,
   subscribeToClipSound,
+  tapClip,
+  unhoverClip,
 } from "@/lib/clipSound";
 
 export function SpeakerIcon({ muted }: { muted: boolean }) {
@@ -46,11 +49,21 @@ export default function ClipSound({
   /** Names the clip for screen readers, e.g. "TEDx · Reel" */
   label: string;
 }) {
-  const audibleClip = useSyncExternalStore(subscribeToClipSound, getAudibleClip, () => null);
-  const audible = audibleClip !== null && audibleClip === videoRef.current;
-  // Mouse is over the clip but the browser won't allow sound until the visitor
-  // clicks something — so ask for that click rather than hovering in silence.
-  const [needsClick, setNeedsClick] = useState(false);
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video) return registerClip(video);
+  }, [videoRef]);
+
+  const { audible: audibleClip, cue } = useSyncExternalStore(
+    subscribeToClipSound,
+    getClipSoundState,
+    getClipSoundState
+  );
+  const video = videoRef.current;
+  const audible = video !== null && audibleClip === video;
+  // This clip would be playing aloud, but the browser won't allow sound until
+  // the visitor taps something — so ask for that tap.
+  const needsTap = video !== null && cue === video;
 
   return (
     <button
@@ -62,26 +75,19 @@ export default function ClipSound({
       // Hover is mouse-only: touchscreens fire pointerenter on every tap, and
       // there the click handler is the whole interaction.
       onPointerEnter={(e) => {
-        if (e.pointerType !== "mouse") return;
-        if (canPlayClipSound()) setAudibleClip(videoRef.current);
-        else setNeedsClick(true);
+        if (e.pointerType === "mouse") hoverClip(videoRef.current);
       }}
       onPointerLeave={(e) => {
-        if (e.pointerType !== "mouse") return;
-        setNeedsClick(false);
-        if (getAudibleClip() === videoRef.current) setAudibleClip(null);
+        if (e.pointerType === "mouse") unhoverClip(videoRef.current);
       }}
-      onClick={() => {
-        setNeedsClick(false);
-        setAudibleClip(audible ? null : videoRef.current);
-      }}
+      onClick={() => tapClip(videoRef.current)}
     >
       <span
         className="absolute top-3 right-3 flex items-center justify-center gap-1.5 transition-colors duration-200"
         style={{
           minWidth: "2rem",
           height: "2rem",
-          padding: needsClick ? "0 0.75rem 0 0.625rem" : 0,
+          padding: needsTap ? "0 0.75rem 0 0.625rem" : 0,
           borderRadius: "999px",
           backgroundColor: audible ? "#CC0000" : "rgba(0,0,0,0.55)",
           color: "#FFFFFF",
@@ -89,7 +95,7 @@ export default function ClipSound({
         }}
       >
         <SpeakerIcon muted={!audible} />
-        {needsClick && (
+        {needsTap && (
           <span
             style={{
               fontFamily: "'Inter', sans-serif",
@@ -100,7 +106,7 @@ export default function ClipSound({
               whiteSpace: "nowrap",
             }}
           >
-            Click for sound
+            Tap for sound
           </span>
         )}
       </span>

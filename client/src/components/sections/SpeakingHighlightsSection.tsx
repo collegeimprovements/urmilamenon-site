@@ -1,6 +1,6 @@
 /**
  * SpeakingHighlightsSection — Urmila Menon
- * Photo/video grid: TEDx, CUHK, Green Women Festival, WOHK panel, Stamford, HKA, Entrepreneur Stories.
+ * Photo/video grid: Entrepreneur Stories, CUHK, Green Women Festival, TEDx reel, WOHK panel, Stamford, HKA, Green Women reel, TEDx.
  * Sits directly under the LogoBar so the proof-of-stage lands above the fold-adjacent area.
  * Light-gray background separates it from the white LogoBar and Speaking sections.
  */
@@ -21,12 +21,12 @@ type Highlight = {
 
 const speakingHighlights: Highlight[] = [
   {
-    // 1. TEDx full-body with people in background — strong opener
-    type: "photo",
-    src: "/media/tedx-stage-full-body_efe6e3c8.jpeg",
-    alt: "Urmila Menon on stage at TEDx HKUST — full body with audience",
-    label: "TEDx HKUST",
-    title: "The Misfit Advantage",
+    // 1. Entrepreneur Stories podcast clip — opens the grid; portrait, with burned-in captions
+    type: "video",
+    src: "/media/entrepreneur-stories-agency-clip_de0d9352.mp4",
+    alt: "Urmila Menon on the Entrepreneur Stories podcast",
+    label: "Entrepreneur Stories",
+    title: "Why You'll Never Win Staying in Your Lane",
     objectPosition: "center center",
   },
   {
@@ -95,12 +95,12 @@ const speakingHighlights: Highlight[] = [
     silent: true,
   },
   {
-    // 9. Entrepreneur Stories podcast clip — portrait, with burned-in captions
-    type: "video",
-    src: "/media/entrepreneur-stories-agency-clip_de0d9352.mp4",
-    alt: "Urmila Menon on the Entrepreneur Stories podcast",
-    label: "Entrepreneur Stories",
-    title: "Why You'll Never Win Staying in Your Lane",
+    // 9. TEDx full-body with people in background
+    type: "photo",
+    src: "/media/tedx-stage-full-body_efe6e3c8.jpeg",
+    alt: "Urmila Menon on stage at TEDx HKUST — full body with audience",
+    label: "TEDx HKUST",
+    title: "The Misfit Advantage",
     objectPosition: "center center",
   },
 ];
@@ -160,9 +160,7 @@ export default function SpeakingHighlightsSection() {
           <span style={{ color: "#CC0000", display: "inline-flex" }}>
             <SpeakerIcon muted={false} />
           </span>
-          {/* Phones can't hover, so they get the tap wording */}
-          <span className="[@media(hover:hover)]:hidden">Tap a clip to hear it.</span>
-          <span className="hidden [@media(hover:hover)]:inline">Hover over a clip to hear it.</span>
+          Tap once for sound — clips then play as you scroll.
         </div>
         <div ref={highlightsGridRef} className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {speakingHighlights.map((item) => (
