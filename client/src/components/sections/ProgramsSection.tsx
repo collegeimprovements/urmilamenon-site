@@ -7,6 +7,7 @@
  */
 
 import { useEffect, useRef } from "react";
+import ClipSound from "@/components/ClipSound";
 import { useScrollReveal, useStaggerReveal } from "@/hooks/useScrollReveal";
 import { scrollToSection } from "@/lib/scroll";
 
@@ -273,6 +274,7 @@ export default function ProgramsSection() {
                 <div className="absolute inset-0 flex items-end p-2" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%)" }}>
                   <span style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: "0.6875rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#FFFFFF", opacity: 0.9 }}>HK Academy</span>
                 </div>
+                <ClipSound videoRef={hkaVideoRef} label="HK Academy" />
               </div>
             </div>
             <div className="p-8 flex flex-col md:flex-row md:gap-12">

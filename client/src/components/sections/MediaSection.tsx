@@ -8,11 +8,13 @@
  *  Testimonials live in TestimonialsSection, directly under that grid.)
  */
 
+import ClipSound from "@/components/ClipSound";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 export default function MediaSection() {
   const headingRef = useScrollReveal(0.2) as React.RefObject<HTMLDivElement>;
+  const podcastVideoRef = useRef<HTMLVideoElement>(null);
 
   // IntersectionObserver autoplay for ALL videos in this section — works on iOS Safari
   useEffect(() => {
@@ -93,17 +95,21 @@ export default function MediaSection() {
             className="grid grid-cols-1 lg:grid-cols-2 gap-0 border"
             style={{ borderColor: "#E5E5E5", backgroundColor: "#FFFFFF" }}
           >
-            {/* Podcast video */}
-            <div className="relative overflow-hidden" style={{ minHeight: "340px" }}>
+            {/* Podcast clip — portrait with burned-in captions. Stacked on a phone it
+                shows at its own 9:16, trimmed to 3:4 on a tablet so it doesn't run a
+                screen and a half tall; side by side, it fills the column beside the
+                text without setting the row height. */}
+            <div className="relative overflow-hidden aspect-[9/16] md:aspect-[3/4] lg:aspect-auto">
               <video
-                src="/media/podcast-video_6cc1b7cd.mp4"
-                className="w-full h-full object-cover"
+                ref={podcastVideoRef}
+                src="/media/entrepreneur-stories-featured-clip_001768a5.mp4"
+                className="absolute inset-0 w-full h-full object-cover"
                 autoPlay
                 muted
                 loop
                 playsInline
-                style={{ objectPosition: "center center" }}
               />
+              <ClipSound videoRef={podcastVideoRef} label="Entrepreneur Stories podcast" />
             </div>
             {/* Text */}
             <div className="p-8 md:p-10 flex flex-col justify-between" style={{ backgroundColor: "#FFFFFF" }}>

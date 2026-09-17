@@ -8,6 +8,7 @@
 
 import { useEffect, useRef } from "react";
 import { useLocation } from "wouter";
+import ClipSound from "@/components/ClipSound";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import {
   COMMUNITY_FORM_URL,
@@ -411,6 +412,7 @@ export default function BooksSection() {
                   Book Launch Reel
                 </div>
               </div>
+              <ClipSound videoRef={launchVideoRef} label="Book Launch Reel" />
             </div>
             {/* Community photo — 2/3 width, landscape so all people are visible */}
             <div className="relative overflow-hidden lg:col-span-2" style={{ minHeight: "320px" }}>
