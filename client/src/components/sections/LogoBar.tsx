@@ -18,7 +18,7 @@ const TOP_ROW: Logo[] = [
   { name: "EGN", src: "/media/logo-egn_eb2a0b16.png", height: 56 },
   // TEDx and Bazaar are solid wordmarks with no padding, so they sit shorter
   // to match the optical weight of the padded logos around them.
-  { name: "TEDx", src: "/media/logo-tedx_c3e7782d.png", height: 44 },
+  { name: "TEDx", src: "/media/logo-tedx_7667f441.png", height: 50 },
   {
     name: "Harper's Bazaar",
     src: "/media/logo-bazaar_c7cf4a47.png",
@@ -38,11 +38,8 @@ const TOP_ROW: Logo[] = [
 ];
 
 const BOTTOM_ROW: Logo[] = [
-  {
-    name: "Multicultural Inclusion Network",
-    src: "/media/logo-multicultural-inclusion-network_6080c496.jpg",
-    height: 84,
-  },
+  // A tight wordmark with no padding, so it runs shorter than its neighbours.
+  { name: "Vodafone", src: "/media/logo-vodafone_66b2fb32.png", height: 54 },
   {
     name: "Hong Kong Academy",
     src: "/media/logo-hk-academy_6ce76ebd.png",
