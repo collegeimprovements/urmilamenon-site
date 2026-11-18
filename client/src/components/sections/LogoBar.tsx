@@ -34,7 +34,7 @@ const TOP_ROW: Logo[] = [
     src: "/media/logo-scmp_638446ca.png",
     height: 80,
   },
-  { name: "CUHK", src: "/media/logo-cuhk_dafdc6a6.png", height: 80 },
+  { name: "CUHK", src: "/media/logo-cuhk_9a7e3202.png", height: 80 },
 ];
 
 const BOTTOM_ROW: Logo[] = [
@@ -48,7 +48,8 @@ const BOTTOM_ROW: Logo[] = [
   {
     name: "Stamford American School Hong Kong",
     src: "/media/logo-stamford-hk-full_e199ae22.png",
-    height: 84,
+    // 80px keeps this wide logo inside the 280px max width, so it isn't shrunk.
+    height: 80,
   },
   { name: "RTHK", src: "/media/logo-rthk_12f18f03.jpg", height: 92 },
 ];
