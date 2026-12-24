@@ -1,3 +1,4 @@
+import { Clip, Film, StageFilms } from "@/components/Films";
 import { useEffect } from "react";
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/sections/HeroSection";
@@ -28,39 +29,61 @@ function useHashLanding() {
   }, []);
 }
 
-export function Experience({ standalone = false }: { standalone?: boolean }) {
+function Testimonial({quote,name,role}:{quote:string;name:string;role:string}) {
+  return <figure className="border-t border-red-700 pt-6 mt-6">
+    <blockquote className="text-[1.4rem] md:text-[1.65rem] leading-snug text-stone-900" style={{fontFamily:"var(--font-display)"}}>“{quote}”</blockquote>
+    <figcaption className="mt-5 text-sm text-neutral-700"><strong className="block text-base text-neutral-950">{name}</strong>{role}</figcaption>
+  </figure>;
+}
+
+function Experience({ standalone = false }: { standalone?: boolean }) {
   const Heading = standalone ? "h1" : "h2";
   return (
-    <section id="experiences" className="bg-[#241820] py-16 lg:py-24">
-      <div className="container grid lg:grid-cols-2 gap-10 lg:gap-20 items-center">
-        <div>
-          <div className="text-xs tracking-[0.2em] uppercase text-rose-200 mb-5">Private experiences · Hong Kong</div>
-          <Heading className="text-white text-4xl md:text-6xl font-semibold">Color-Coded Conversations</Heading>
-          <p className="text-white mt-6 text-lg">What color takes you back to a moment you never want to forget?</p>
-          <p className="text-stone-200 mt-4">You invite your guests. Urmila designs and hosts an in-person conversation around color, memory and the stories behind the things we keep. Guests can share a story or simply listen.</p>
-          <a className="btn-red mt-7 text-center" href={standalone ? "#contact" : "/color-coded-conversations"}>
-            {standalone ? "Plan a private experience" : "Explore private experiences"}
-          </a>
+    <section id="experiences" className="bg-white border-y border-stone-200 py-12 lg:py-20">
+      <div className="container">
+        <div className="grid gap-9 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 items-center">
+          <div className="contents lg:block lg:col-start-2 lg:row-start-1">
+            <div>
+            <div className="section-label mb-5">Private experiences · Hong Kong</div>
+            <Heading className={heading}>Color-Coded<br/>Conversations</Heading>
+            </div>
+            <div className="order-3">
+            <p className="text-xl lg:mt-5 text-stone-900">What color takes you back to a moment you never want to forget?</p>
+            <p className="mt-4">You invite your guests. Urmila designs and hosts a gathering around color, memory and the stories behind the things we keep. Guests can share a story or simply listen.</p>
+            <a className="btn-red mt-6 text-center" href={standalone ? "#contact" : "/color-coded-conversations"}>
+              {standalone ? "Plan a private experience" : "Explore private experiences"}
+            </a>
+            <div className="mt-8 border-t border-stone-300 pt-6">
+              <h2 className="text-3xl">Harper’s BAZAAR Hong Kong</h2>
+              <p className="mt-2 text-sm font-semibold text-red-800">Sold out · The Hari · 11 November 2026</p>
+              <p className="mt-3">For the first anniversary of Color Coded, Urmila and Harper’s BAZAAR brought guests together to discover the stories behind each other’s color choices.</p>
+              <a className={link+" mt-3"} href="https://www.harpersbazaar.com.hk/art-and-design/color-coded-conversation-urmila-menon" target="_blank" rel="noopener noreferrer">Read the Harper’s BAZAAR feature ↗</a>
+            </div>
+            </div>
+          </div>
+          <div className="order-2 lg:col-start-1 lg:row-start-1"><Film kind="bazaar" /></div>
         </div>
-        <div className="border-t border-rose-200/50 pt-7">
-          <img loading={standalone ? "eager" : "lazy"} className="w-full aspect-[3/2] object-cover mb-6" src="/media/harpers-bazaar-the-hari.jpeg" alt="Urmila hosting Color-Coded Conversations with Harper’s BAZAAR at The Hari" />
-          <div className="text-rose-200 text-xs uppercase tracking-widest">Sold out · The Hari, Hong Kong · 11 November 2026</div>
-          <h2 className="text-white text-3xl mt-4">Harper’s BAZAAR × Color-Coded Conversations</h2>
-          <p className="text-stone-200 mt-4">To mark the first anniversary of her bestselling book Color Coded, Urmila co-hosted an evening of storytelling and guided reflection with Harper’s BAZAAR Hong Kong.</p>
-          <blockquote className="text-white text-xl mt-6">“She brought thoughtful ideas, careful preparation, and a warm, engaging approach that made the experience meaningful for our participants.”</blockquote>
-          <p className="text-rose-200 mt-3 text-sm">Bill Chan · Publisher, Harper’s BAZAAR Hong Kong</p>
-          <a href="https://www.instagram.com/reel/Df1Z4D8SDEu/" className="inline-block mt-7 text-white underline underline-offset-4">Watch the event film ↗</a>
-          <a className="inline-block mt-4 text-white underline underline-offset-4 ml-4" href="https://www.harpersbazaar.com.hk/art-and-design/color-coded-conversation-urmila-menon">Read the Harper’s BAZAAR feature ↗</a>
+        <div className="grid gap-10 md:grid-cols-2 mt-12 lg:mt-16">
+          <div>
+            <img loading="lazy" className="aspect-[16/9] w-full object-cover object-[50%_45%]" src="/media/bazaar-portrait.jpg" alt="Urmila introducing Color Coded at The Hari" />
+            <Testimonial quote="She brought thoughtful ideas, careful preparation, and a warm, engaging approach that made the experience meaningful for our participants." name="Bill Chan" role="Publisher, Harper’s BAZAAR Hong Kong" />
+          </div>
+          <div>
+            <img loading="lazy" className="aspect-[16/9] w-full object-cover" src="/media/bazaar-guests.jpg" alt="Guests listening during Color-Coded Conversations at The Hari" />
+            <Testimonial quote="Her warmth and inclusive approach created an environment where meaningful conversations, thoughtful listening, and open sharing came naturally." name="Joanna Hotung" role="Director, Hotung Mills Education Foundation" />
+          </div>
         </div>
+        {standalone && <div className="mt-14 border-t border-stone-200 pt-10">
+          <div className="section-label mb-5">Inside the experience</div>
+          <h2 className={sub}>See → Unlearn → Rebuild</h2>
+          <p className="max-w-3xl">Guests discover the memory behind a color, write down a label they have outgrown and choose one change to take home.</p>
+          <div className="mt-8 grid md:grid-cols-2 gap-8">
+            <div><h3 className={sub}>For brands and private clients</h3><p>At a jewellery dinner, a piece from the collection might prompt a story about something a guest inherited. The color of a watch dial might bring back a place they once called home.</p></div>
+            <div><h3 className={sub}>For leadership teams</h3><p>Open an offsite with a story colleagues rarely hear in a meeting. A color can introduce a first job, a family tradition or a turning point that shaped how someone leads.</p></div>
+          </div>
+          <a className="btn-red mt-8" href="#contact">Discuss your gathering</a>
+        </div>}
       </div>
-    {standalone && <div className="container mt-10 grid lg:grid-cols-3 gap-8">
-            <div><h2 className="text-white text-2xl">See → Unlearn → Rebuild</h2>
-            <p className="text-stone-200 mt-3">Guests discover the memory behind someone’s color choice, write down a label they have outgrown and choose one change to take home.</p></div>
-            <div><h2 className="text-white text-2xl">For brands and private clients</h2>
-            <p className="text-stone-200 mt-3">At a jewellery dinner, a piece from the collection might prompt a question about something a guest inherited. Over lunch, the color of a watch dial might bring back a place they once called home. Each gathering starts with your audience and the occasion.</p></div>
-            <div><h2 className="text-white text-2xl">For leadership teams</h2>
-            <p className="text-stone-200 mt-3">Open an offsite with a story colleagues rarely hear in a meeting. A color can introduce a first job, a family tradition or a turning point that shaped how someone leads.</p></div>
-          </div>}
     </section>
   );
 }
@@ -106,6 +129,7 @@ export function Keynotes() {
         </div>
       </div>
     </section>
+    <StageFilms />
     <SpeakingSection />
     <div className="container pb-14">
       <h2 className={sub}>From the stage to the team</h2>
@@ -135,10 +159,12 @@ export function Schools() {
           <a className="btn-red" href="#contact">Plan a school visit</a>
         </div>
         <div>
-          <img className="w-full aspect-[3/2] object-cover" src="/media/hka-assembly_adaaf891.jpeg" alt="Urmila addressing a school assembly at Hong Kong Academy" />
-          <blockquote className="text-xl mt-6">“Urmila’s sessions during Literacy Week left a lasting impression on our students and staff.”</blockquote>
-          <p className="mt-3">Jo Crimmins · Secondary School Principal, Hong Kong Academy</p>
+          <Clip kind="school" />
         </div>
+      </div>
+      <div className="grid gap-x-12 md:grid-cols-2 mt-6">
+        <Testimonial quote="Our staff and students were engaged by your insights, and your contributions to Literacy Week, particularly your creative workshop and the secondary school assembly, left a lasting impression." name="Jo Crimmins" role="Secondary School Principal, Hong Kong Academy" />
+        <Testimonial quote="It was more than a talk, it was the opening statement in a conversation, one that I am excited to be part of. One that our students are lucky to be part of, and our school is proud to host." name="Chris Llewellyn" role="Middle School Principal, Stamford American School Hong Kong" />
       </div>
       <h2 className="mt-16 text-4xl mb-8">Choose a session for your audience</h2>
       <div className="grid md:grid-cols-2 gap-x-14 gap-y-9">
@@ -172,7 +198,13 @@ export function Author() {
       </div>
       <img className="max-h-96 mx-auto" src="/media/color-coded-book.jpeg" alt="Color Coded book cover by Urmila Menon" />
     </section>
-    <section className="bg-stone-100 py-14"><div className="container">
+    <section className="container grid md:grid-cols-2 gap-10 items-center pb-16">
+      <Clip kind="book" />
+      <div><div className="section-label mb-4">From the book launch</div>
+        <Testimonial quote="A powerful and reflective read that invites us to examine the stories we tell ourselves about identity, worth, and belonging." name="Kashish Sakrani" role="Media Lead, Deloitte Asia Pacific" />
+      </div>
+    </section>
+    <section className="bg-stone-50 py-14"><div className="container">
       <h2 className={heading}>Festival sessions</h2>
       <div className="grid md:grid-cols-2 gap-12 mt-10">
         <article>
@@ -181,7 +213,7 @@ export function Author() {
           <p>Choose a painting. Write down the first feeling it brings up. Urmila shares how she used coffee, acrylics and markers to celebrate shades of brown in the work that became her book cover. Guests draw a chapter prompt and can swap stories with someone who drew the same question.</p>
         </article>
         <article>
-          <img className="w-full h-80 object-contain mb-6" src="/media/homekong.jpeg" alt="Homekong artwork bringing Kerala and Hong Kong together" />
+          <div className="grid grid-cols-2 gap-4 mb-6"><img className="w-full h-80 object-contain" src="/media/homekong-art.jpg" alt="A boat crossing a painted cityscape in Homekong" /><img className="w-full h-80 object-contain" src="/media/homekong.jpeg" alt="Homekong artwork bringing Kerala and Hong Kong together" /></div>
           <h3 className={sub}>Homekong</h3>
           <p>What have you seen in Hong Kong that took you straight back to where you grew up? Urmila brings Kerala’s snake boats and Hong Kong’s red-sailed junks into the same waters. A small exhibition opens a conversation about carrying two homes in one story.</p>
         </article>
@@ -211,6 +243,7 @@ export default function Home() {
             </a>)}
           </div>
         </section>
+        <StageFilms />
         <section id="speaking" className="bg-stone-100 py-16">
           <div className="container grid lg:grid-cols-2 gap-10 items-center">
             <div>
@@ -223,18 +256,17 @@ export default function Home() {
             </div>
             <div>
               <img loading="lazy" className="w-full aspect-video object-cover" src="/media/keynote-cropped_0da2dc5f.jpeg" alt="Urmila Menon delivering a keynote" />
-              <blockquote className="mt-6 text-xl">“A powerful session on identity, intersectionality, and belonging that created space for reflection, connection, and psychological safety.”</blockquote>
-              <p className="mt-3">Rosa De Falco · AI &amp; Inclusion Lead, Vodafone Group</p>
+              <Testimonial quote="A powerful session on identity, intersectionality, and belonging that created space for reflection, connection, and psychological safety." name="Rosa De Falco" role="AI & Inclusion Lead, Vodafone Group" />
             </div>
           </div>
         </section>
         <Experience />
         <section className="container grid md:grid-cols-2 gap-12 py-16">
-          <div id="book" className="scroll-mt-24"><h2 className={sub}>Color Coded</h2><p>The book that started the conversation. Explore author talks and festival sessions where readers respond to art, memory and the stories behind the colors they choose.</p><a href="/author" className={link}>Explore the book and festival sessions →</a></div>
-          <div><h2 className={sub}>Schools and education conferences</h2><p>Plan a student keynote, Literacy Week author visit, IB workshop or parent evening with a Hong Kong registered teacher and former EDB NET.</p><a href="/schools" className={link}>See programmes by age and duration →</a></div>
+          <div id="book" className="scroll-mt-24"><Clip kind="book" /><h2 className={sub+" mt-6"}>Color Coded</h2><p>The book that started the conversation. Explore author talks and festival sessions where readers respond to art, memory and the stories behind the colors they choose.</p><a href="/author" className={link}>Explore the book and festival sessions →</a></div>
+          <div><Clip kind="school" /><h2 className={sub+" mt-6"}>Schools and education conferences</h2><p>Plan a student keynote, Literacy Week author visit, IB workshop or parent evening with a Hong Kong registered teacher and former EDB NET.</p><a href="/schools" className={link}>See programmes by age and duration →</a></div>
         </section>
-        <section id="about" className="bg-stone-100 py-14"><div className="container grid md:grid-cols-[1fr_2fr] items-center gap-10">
-          <img loading="lazy" width={720} height={1280} className="h-80 w-auto mx-auto" src="/media/urmila-headshot-red_19ae8444.jpeg" alt="Urmila Menon" />
+        <section id="about" className="bg-stone-100 py-14"><div className="container grid md:grid-cols-2 items-center gap-10">
+          <Clip kind="interview" />
           <div><h2 className={sub}>About Urmila</h2>
             <p>Urmila Menon is a Hong Kong-based TEDx speaker, author and founder of Menon Advisory and the Color Coded Community. Her career has taken her from technology and corporate training to classrooms, universities and international art exhibitions. Across those settings, she asks what makes someone confident enough to offer a different view.</p>
             <div id="media" className="flex flex-wrap gap-5 mt-5 scroll-mt-24">

@@ -1,3 +1,4 @@
+import { Clip } from "@/components/Films";
 /**
  * Community — the Color Coded Community waitlist page (/community)
  *
@@ -157,7 +158,7 @@ export default function Community() {
               {/* Poster */}
               <div ref={posterRef as any} className="lg:col-span-5">
                 <div className="shadow-2xl" style={{ maxWidth: "460px", margin: "0 auto" }}>
-                  <img src="/media/book-launch-community_7ad37e6b.jpeg" alt="Readers at the Color Coded book launch" className="w-full" />
+                  <Clip kind="book" />
                 </div>
               </div>
             </div>
