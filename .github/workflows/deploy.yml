@@ -1,0 +1,58 @@
+name: Deploy live site
+
+# Every change on main is built and published to urmilamenon.com, then the
+# commit is tagged live-<date>.<run number> (Hong Kong date).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the deployment tag
+
+concurrency:
+  group: deploy-live
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://urmilamenon.com
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      - name: Name this deployment
+        run: |
+          tag="live-$(TZ=Asia/Hong_Kong date +%F).${GITHUB_RUN_NUMBER}"
+          if [ "$GITHUB_RUN_ATTEMPT" -gt 1 ]; then tag="$tag.$GITHUB_RUN_ATTEMPT"; fi
+          echo "DEPLOY_TAG=$tag" >> "$GITHUB_ENV"
+
+      - name: Deploy to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 2b33521c96c6cefb963ef8d271b6445f
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN is not set in the production environment"
+            exit 1
+          fi
+          message="$(git log -1 --format='%h %s' | cut -c1-100)"
+          npx --no-install wrangler deploy --tag "$DEPLOY_TAG" --message "$message"
+
+      - name: Tag the commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$DEPLOY_TAG" -m "Deployed to urmilamenon.com"
+          git push origin "refs/tags/$DEPLOY_TAG"
+          echo "Deployed **$DEPLOY_TAG** to https://urmilamenon.com" >> "$GITHUB_STEP_SUMMARY"

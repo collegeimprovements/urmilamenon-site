@@ -24,19 +24,28 @@ npx wrangler dev     # runs the Worker + assets locally (email is simulated, not
 ```
 
 ## Build & Deploy
+Every push or merge to `main` is built and published to the live site by
+`.github/workflows/deploy.yml`. Other branches are not deployed.
+
+Each deployment is tagged `live-<date>.<run number>` (e.g. `live-2026-12-24.1`), both as a
+git tag on the deployed commit and as the version tag in Cloudflare
+(`npx wrangler deployments list`).
+
+The workflow needs a `CLOUDFLARE_API_TOKEN` secret in the GitHub `production` environment
+(Edit Cloudflare Workers template, on the account that hosts the site).
+
+To deploy by hand, with `npx wrangler login` on that account:
 ```bash
 npm run build        # vite build -> ./dist
-npx wrangler deploy  # uploads dist + worker, keeps custom domains attached
+env -u CLOUDFLARE_API_TOKEN npx wrangler deploy --tag live-<date>-manual
 ```
-You need `CLOUDFLARE_API_TOKEN` set (a token with Workers Scripts:Edit; add DNS:Edit /
-Email Routing:Edit / Cache Purge if changing those). Deploy is instant; the custom
-domains (`urmilamenon.com`, `www.urmilamenon.com`) are declared in `wrangler.jsonc` and
-stay attached.
+The custom domains (`urmilamenon.com`, `www.urmilamenon.com`) are declared in
+`wrangler.jsonc` and stay attached.
 
 ## Editing content
 All page content is in `client/src/components/sections/*.tsx`. Media lives in
 `client/public/media/` and is referenced as `/media/<file>`. To add an image/video,
-drop the file in that folder and reference it; rebuild + deploy.
+drop the file in that folder and reference it; push to `main` to publish.
 
 > Note: Cloudflare static assets have a **25 MiB per-file limit**. Keep videos under that
 > (the Green Women reel was compressed to ~15 MB / 720p for this reason).
