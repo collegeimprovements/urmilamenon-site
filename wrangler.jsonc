@@ -19,7 +19,7 @@
     // /community goes through the Worker so its social-card meta tags can be
     // rewritten (see worker/index.ts) — WhatsApp and Instagram don't run JS.
     // Everything else is served straight from the asset layer, no Worker hop.
-    "run_worker_first": ["/api/*", "/community", "/community/"]
+    "run_worker_first": ["/api/*", "/community", "/community/", "/color-coded-conversations", "/color-coded-conversations/"]
   },
   "send_email": [
     {

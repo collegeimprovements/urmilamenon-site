@@ -21,18 +21,18 @@ const isActive = (href: string, location: string) =>
 
 // Hash entries stay in on-page section order so anchor jumps always move forward.
 const navLinks = [
+  { href: "#speaking", label: "Keynotes" },
+  { href: "/color-coded-conversations", label: "Experiences" },
   { href: "#book", label: "Book" },
-  { href: COMMUNITY_PATH, label: "Community" },
-  { href: "#speaking", label: "Speaking" },
   { href: "#programs", label: "Programs" },
   { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
+  { href: COMMUNITY_PATH, label: "Community" },
 ];
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [location, navigate] = useLocation();
+  const [location] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
@@ -55,12 +55,13 @@ export default function Navigation() {
     setMenuOpen(false);
 
     if (!href.startsWith("#")) {
-      if (location !== href) navigate(href);
+      if (location !== href) window.location.assign(href);
       return;
     }
 
     if (location !== "/") {
-      navigate(`/${href}`);
+      if (location === "/color-coded-conversations" && href === "#contact") scrollToSection(href);
+      else window.location.assign(`/${href}`);
       return;
     }
 
@@ -70,7 +71,7 @@ export default function Navigation() {
   const handleHomeClick = () => {
     setMenuOpen(false);
     if (location !== "/") {
-      navigate("/");
+      window.location.assign("/");
       return;
     }
     scrollToTop();
@@ -119,7 +120,7 @@ export default function Navigation() {
                   marginTop: "3px",
                 }}
               >
-                TEDx Speaker · Author · Educator · Artist
+                Keynote Speaker · Author
               </span>
             </a>
 
@@ -215,7 +216,7 @@ export default function Navigation() {
               Urmila Menon
             </div>
             <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.5625rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "#CC0000", marginTop: "4px" }}>
-              TEDx Speaker · Author · Educator · Artist
+              Keynote Speaker · Author
             </div>
           </div>
           {navLinks.map((link) => (

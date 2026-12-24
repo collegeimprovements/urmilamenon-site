@@ -138,24 +138,32 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
 const COMMUNITY_META = {
   title: "Color Coded Community — Urmila Menon",
   description:
-    "A community for women to become the author of their own life. Inspired by Color Coded by Urmila Menon. Launching August 2026 — join the waitlist.",
+    "A community for women to become the author of their own life. Inspired by Color Coded by Urmila Menon. Join the waitlist for future gatherings.",
   url: "https://urmilamenon.com/community",
-  image: "https://urmilamenon.com/media/color-coded-community_77bbbc61.jpg",
-  imageWidth: "1080",
-  imageHeight: "1350",
-  imageAlt: "Color Coded Community — launching August 2026, founded by Urmila Menon",
+  image: "https://urmilamenon.com/og-card.jpg",
+  imageWidth: "800",
+  imageHeight: "418",
+  imageAlt: "Urmila Menon, founder of Color Coded Community",
 };
 
-function withCommunityMeta(response: Response): Response {
+const PRIVATE_META = {
+  ...COMMUNITY_META,
+  title: "Color-Coded Conversations | Private Events in Hong Kong",
+  url: "https://urmilamenon.com/color-coded-conversations",
+  description: "Host an invitation-only storytelling experience with Urmila Menon for private clients or leadership teams. Explore the sold-out Harper’s BAZAAR collaboration at The Hari.",
+  imageAlt: "Urmila Menon, host of Color-Coded Conversations",
+};
+
+function withPageMeta(response: Response, meta: typeof COMMUNITY_META): Response {
   return new HTMLRewriter()
     .on("title", {
       element(el) {
-        el.setInnerContent(COMMUNITY_META.title);
+        el.setInnerContent(meta.title);
       },
     })
     .on('link[rel="canonical"]', {
       element(el) {
-        el.setAttribute("href", COMMUNITY_META.url);
+        el.setAttribute("href", meta.url);
       },
     })
     .on("meta", {
@@ -167,27 +175,27 @@ function withCommunityMeta(response: Response): Response {
           case "description":
           case "og:description":
           case "twitter:description":
-            el.setAttribute("content", COMMUNITY_META.description);
+            el.setAttribute("content", meta.description);
             break;
           case "og:title":
           case "twitter:title":
-            el.setAttribute("content", COMMUNITY_META.title);
+            el.setAttribute("content", meta.title);
             break;
           case "og:url":
-            el.setAttribute("content", COMMUNITY_META.url);
+            el.setAttribute("content", meta.url);
             break;
           case "og:image":
           case "twitter:image":
-            el.setAttribute("content", COMMUNITY_META.image);
+            el.setAttribute("content", meta.image);
             break;
           case "og:image:width":
-            el.setAttribute("content", COMMUNITY_META.imageWidth);
+            el.setAttribute("content", meta.imageWidth);
             break;
           case "og:image:height":
-            el.setAttribute("content", COMMUNITY_META.imageHeight);
+            el.setAttribute("content", meta.imageHeight);
             break;
           case "og:image:alt":
-            el.setAttribute("content", COMMUNITY_META.imageAlt);
+            el.setAttribute("content", meta.imageAlt);
             break;
         }
       },
@@ -203,13 +211,14 @@ export default {
       return handleContact(request, env);
     }
 
-    if (url.pathname === "/community" || url.pathname === "/community/") {
+    const path = url.pathname.replace(/\/$/, "");
+    if (path === "/community" || path === "/color-coded-conversations") {
       const response = await env.ASSETS.fetch(request);
       // Only rewrite the SPA shell — never a redirect or an error page.
       if (!response.headers.get("content-type")?.includes("text/html")) {
         return response;
       }
-      return withCommunityMeta(response);
+      return withPageMeta(response, path === "/community" ? COMMUNITY_META : PRIVATE_META);
     }
 
     // Everything else is served by static assets (see run_worker_first in wrangler.jsonc).

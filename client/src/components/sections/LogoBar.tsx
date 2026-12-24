@@ -63,7 +63,7 @@ export default function LogoBar() {
       style={{
         height: `${logo.height}px`,
         width: "auto",
-        maxWidth: "280px",
+        maxWidth: "min(36vw, 180px)",
         objectFit: "contain",
       }}
     />
@@ -88,15 +88,13 @@ export default function LogoBar() {
               color: "#666666",
             }}
           >
-            Trusted by &amp; featured in
+            Selected stages, collaborations &amp; media
           </div>
           {/* Logo images */}
           <div className="flex flex-col gap-y-8">
-            <div className="flex flex-wrap justify-center items-center gap-x-10 gap-y-8">
-              {TOP_ROW.map(renderLogo)}
-            </div>
-            <div className="flex flex-wrap justify-center items-center gap-x-10 gap-y-8">
-              {BOTTOM_ROW.map(renderLogo)}
+            <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
+              {TOP_ROW.filter(logo => logo.name !== "CUHK").map(renderLogo)}
+              {BOTTOM_ROW.filter(logo => logo.name === "RTHK").map(renderLogo)}
             </div>
           </div>
         </div>

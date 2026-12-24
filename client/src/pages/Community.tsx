@@ -16,8 +16,6 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import {
   COMMUNITY_FORM_URL,
   COMMUNITY_MILESTONES,
-  COMMUNITY_POSTER_JPG,
-  COMMUNITY_POSTER_WEBP,
   trackWaitlistClick,
 } from "@/lib/community";
 
@@ -52,7 +50,7 @@ function FormLink({
 
 const PAGE_TITLE = "Color Coded Community — Urmila Menon";
 const PAGE_DESCRIPTION =
-  "A community for women to become the author of their own life. Inspired by Color Coded by Urmila Menon. Launching August 2026 — join the waitlist.";
+  "A community for women to become the author of their own life. Inspired by Color Coded by Urmila Menon. Join the waitlist for future gatherings.";
 
 /**
  * The document <head> is static (single index.html for the whole SPA), so the
@@ -138,8 +136,7 @@ export default function Community() {
                     maxWidth: "56ch",
                   }}
                 >
-                  The waitlist is open. Add your name and you'll be among the first invited
-                  in when the community launches.
+                  Join the waitlist to hear about future gatherings.
                 </p>
 
                 <div className="flex flex-wrap gap-4 mt-9">
@@ -160,17 +157,7 @@ export default function Community() {
               {/* Poster */}
               <div ref={posterRef as any} className="lg:col-span-5">
                 <div className="shadow-2xl" style={{ maxWidth: "460px", margin: "0 auto" }}>
-                  <picture>
-                    <source srcSet={COMMUNITY_POSTER_WEBP} type="image/webp" />
-                    <img
-                      src={COMMUNITY_POSTER_JPG}
-                      width={1080}
-                      height={1350}
-                      decoding="async"
-                      alt="Color Coded Community — a community for women to become the author of their own life. Launching August 2026, first gathering September 2026, anniversary event 18 November 2026. Founded by Urmila Menon, author of Color Coded."
-                      style={{ display: "block", width: "100%", height: "auto" }}
-                    />
-                  </picture>
+                  <img src="/media/book-launch-community_7ad37e6b.jpeg" alt="Readers at the Color Coded book launch" className="w-full" />
                 </div>
               </div>
             </div>

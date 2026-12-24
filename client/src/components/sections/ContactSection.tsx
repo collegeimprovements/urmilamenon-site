@@ -11,6 +11,7 @@ import { toast } from "sonner";
 
 const enquiryTypes = [
   { value: "keynote", label: "Keynote Speaking" },
+  { value: "private", label: "Color-Coded Conversations — Private Experience" },
   { value: "workshop", label: "Workshop or Masterclass" },
   { value: "schools", label: "Schools & Universities" },
   { value: "panel", label: "Conversation or Panel" },
@@ -27,7 +28,7 @@ export default function ContactSection() {
     name: "",
     organisation: "",
     email: "",
-    type: "",
+    type: window.location.pathname.startsWith("/color-coded-conversations") ? "private" : "",
     eventDate: "",
     message: "",
     company_website: "", // honeypot — real users never fill this
@@ -130,7 +131,7 @@ export default function ContactSection() {
               maxWidth: "560px",
             }}
           >
-            Whether you are planning a conference, a leadership retreat, a school program, or a panel discussion — Urmila would love to hear about your event and explore how she can contribute.
+            Tell us about your conference, private gathering, leadership session or school visit.
           </p>
         </div>
 
@@ -241,7 +242,7 @@ export default function ContactSection() {
                   name="message"
                   value={form.message}
                   onChange={handleChange}
-                  placeholder="Describe your audience, event theme, and what you're hoping Urmila can bring to the room..."
+                  placeholder="City, guest count, event goals and indicative budget (if known)"
                   rows={4}
                   style={{ ...inputStyle, resize: "none" }}
                   onFocus={focusRed}

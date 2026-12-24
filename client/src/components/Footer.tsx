@@ -71,7 +71,7 @@ export default function Footer() {
                 marginBottom: "1.25rem",
               }}
             >
-              TEDx Speaker · Author · Educator · Artist
+              Keynote speaker · Author · Founder, Menon Advisory
             </div>
             <p
               style={{
@@ -82,7 +82,7 @@ export default function Footer() {
                 maxWidth: "240px",
               }}
             >
-              Helping organisations build trust, strengthen collaboration and communicate more effectively.
+              Hong Kong · Keynotes and private experiences
             </p>
             <div className="flex gap-3 mt-6">
               {/* LinkedIn */}
@@ -278,7 +278,7 @@ export default function Footer() {
           {/* Real destinations only — these were href="#" placeholders that went nowhere. */}
           <div className="flex gap-5">
             {[
-              { label: "Press Kit", href: "/media/UrmilaMenonCorporateSpeakerPage_255f7cd8.pdf", external: true },
+              { label: "Private Experiences", href: "/color-coded-conversations", external: true },
               { label: "Join the Community", href: COMMUNITY_PATH, external: false },
             ].map((item) => (
               <a

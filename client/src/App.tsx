@@ -6,14 +6,14 @@ import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Community from "./pages/Community";
-import Home from "./pages/Home";
+import Home, { PrivateEvents } from "./pages/Home";
 
 // Global video autoplay manager — ensures ALL muted videos play as soon as they appear in the DOM.
 // Uses MutationObserver so it catches videos added by any component at any time.
 function useGlobalVideoAutoplay() {
   useEffect(() => {
     function playVideo(v: HTMLVideoElement) {
-      if (!v.muted) return; // only autoplay muted videos
+      if (v.controls || !v.muted) return; // only autoplay muted videos
       v.play().catch(() => {
         // Retry once after a short delay (handles cases where src isn't loaded yet)
         setTimeout(() => v.play().catch(() => {}), 300);
@@ -46,7 +46,7 @@ function useGlobalVideoAutoplay() {
     // muted playback, so retrying inside touch handlers recovers those cases.
     const playVisiblePaused = () => {
       document.querySelectorAll<HTMLVideoElement>("video").forEach((v) => {
-        if (!v.muted || !v.paused) return;
+        if (v.controls || !v.muted || !v.paused) return;
         const rect = v.getBoundingClientRect();
         if (rect.top < window.innerHeight && rect.bottom > 0) {
           v.play().catch(() => {});
@@ -87,6 +87,7 @@ function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/color-coded-conversations"} component={PrivateEvents} />
       <Route path={"/community"} component={Community} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
