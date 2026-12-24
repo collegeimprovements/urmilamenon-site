@@ -61,7 +61,7 @@ export function Film({ kind }: { kind: keyof typeof talks | "bazaar" }) {
     ? ["Harper’s BAZAAR", "The Anniversary Experience", "Df1Z4D8SDEu", "harpers-bazaar-the-hari.jpeg"]
     : talks[kind];
   const url = bazaar ? "https://www.instagram.com/reel/"+id+"/" : "https://www.youtube.com/watch?v="+id;
-  const embed = bazaar ? url+"embed/" : "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&playsinline=1&rel=0";
+  const embed = bazaar ? "https://drive.google.com/file/d/117itPf9sTt3NEokf2MgQ7ZVMvrRXWktL/preview" : "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&playsinline=1&rel=0";
   const film = import.meta.env.VITE_BAZAAR_REEL_URL;
   if (bazaar && film) return <Clip kind="bazaar" source={film} tall />;
   return <figure className="min-w-0 print-hide">
@@ -78,7 +78,9 @@ export function Film({ kind }: { kind: keyof typeof talks | "bazaar" }) {
         </button>}
     </div>
     <figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-sm">
-      <strong>{title}</strong><a className="underline underline-offset-4" href={url} target="_blank" rel="noopener noreferrer">{bazaar ? "Instagram" : "YouTube"} ↗</a>
+      <strong>{title}</strong>
+      {bazaar && <a className="underline underline-offset-4" href="https://drive.google.com/file/d/117itPf9sTt3NEokf2MgQ7ZVMvrRXWktL/view" target="_blank" rel="noopener noreferrer">Film with voiceover ↗</a>}
+      <a className="underline underline-offset-4" href={url} target="_blank" rel="noopener noreferrer">{bazaar ? "Instagram" : "YouTube"} ↗</a>
     </figcaption>
   </figure>;
 }

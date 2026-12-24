@@ -65,15 +65,16 @@ function Experience({ standalone = false }: { standalone?: boolean }) {
         </div>
         <div className="grid gap-10 md:grid-cols-2 mt-12 lg:mt-16">
           <div>
-            <img loading="lazy" className="aspect-[16/9] w-full object-cover object-[50%_45%]" src="/media/bazaar-portrait.jpg" alt="Urmila introducing Color Coded at The Hari" />
+            <img loading="lazy" className="aspect-[3/2] w-full object-cover object-[50%_45%]" src="/media/bazaar-portrait.jpg" alt="Urmila introducing Color Coded at The Hari" />
             <Testimonial quote="She brought thoughtful ideas, careful preparation, and a warm, engaging approach that made the experience meaningful for our participants." name="Bill Chan" role="Publisher, Harper’s BAZAAR Hong Kong" />
           </div>
           <div>
-            <img loading="lazy" className="aspect-[16/9] w-full object-cover" src="/media/bazaar-guests.jpg" alt="Guests listening during Color-Coded Conversations at The Hari" />
+            <img loading="lazy" className="aspect-[3/2] w-full object-contain" src="/media/bazaar-group.webp" alt="Urmila and guests holding Color Coded cards at The Hari" />
             <Testimonial quote="Her warmth and inclusive approach created an environment where meaningful conversations, thoughtful listening, and open sharing came naturally." name="Joanna Hotung" role="Director, Hotung Mills Education Foundation" />
           </div>
         </div>
         {standalone && <div className="mt-14 border-t border-stone-200 pt-10">
+          <img loading="lazy" src="/media/bazaar-guests.jpg" alt="A conversation with guests at The Hari" className="w-full aspect-[2/1] object-cover mb-8" />
           <div className="section-label mb-5">Inside the experience</div>
           <h2 className={sub}>See → Unlearn → Rebuild</h2>
           <p className="max-w-3xl">Guests discover the memory behind a color, write down a label they have outgrown and choose one change to take home.</p>
