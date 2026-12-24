@@ -13,10 +13,10 @@ const LINKEDIN_URL =
 import { scrollToSection } from "@/lib/scroll";
 
 const footerLinks = [
-  { href: "#book", label: "Color Coded" },
+  { href: "/author", label: "Author & Book" },
   { href: COMMUNITY_PATH, label: "Community" },
-  { href: "#speaking", label: "Speaking" },
-  { href: "#programs", label: "Programs" },
+  { href: "/keynotes", label: "Keynotes" },
+  { href: "/schools", label: "Schools" },
   { href: "#media", label: "Media" },
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
@@ -26,16 +26,16 @@ const footerLinks = [
 const toHref = (href: string) => (href.startsWith("#") ? `/${href}` : href);
 
 export default function Footer() {
-  const [location, navigate] = useLocation();
+  const [location] = useLocation();
 
   // Same two link kinds as the header: home-page anchors and standalone routes.
   const handleNavClick = (href: string) => {
     if (!href.startsWith("#")) {
-      if (location !== href) navigate(href);
+      if (location !== href) window.location.assign(href);
       return;
     }
     if (location !== "/") {
-      navigate(`/${href}`);
+      window.location.assign(`/${href}`);
       return;
     }
     scrollToSection(href);

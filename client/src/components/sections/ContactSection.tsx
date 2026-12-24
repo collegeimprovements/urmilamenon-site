@@ -19,7 +19,7 @@ const enquiryTypes = [
   { value: "other", label: "Other" },
 ];
 
-export default function ContactSection() {
+export default function ContactSection({ initialType = "" }: { initialType?: string }) {
   const headingRef = useScrollReveal(0.2) as React.RefObject<HTMLDivElement>;
   const formRef = useScrollReveal(0.1) as React.RefObject<HTMLDivElement>;
   const sideRef = useScrollReveal(0.15) as React.RefObject<HTMLDivElement>;
@@ -28,7 +28,7 @@ export default function ContactSection() {
     name: "",
     organisation: "",
     email: "",
-    type: window.location.pathname.startsWith("/color-coded-conversations") ? "private" : "",
+    type: initialType,
     eventDate: "",
     message: "",
     company_website: "", // honeypot — real users never fill this
@@ -55,8 +55,11 @@ export default function ContactSection() {
         const data = await res.json().catch(() => ({}));
         throw new Error((data && data.error) || `Request failed (${res.status})`);
       }
+      (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.("event", "generate_lead", {
+        engagement_type: form.type, page_path: window.location.pathname
+      });
       toast.success("Thank you — your enquiry has been sent. Urmila will be in touch within 48 hours.");
-      setForm({ name: "", organisation: "", email: "", type: "", eventDate: "", message: "", company_website: "" });
+      setForm({ name: "", organisation: "", email: "", type: initialType, eventDate: "", message: "", company_website: "" });
     } catch (err) {
       toast.error(
         "Sorry, something went wrong sending your enquiry. Please email hello@urmilamenon.com directly."
@@ -118,9 +121,7 @@ export default function ContactSection() {
               marginBottom: "1rem",
             }}
           >
-            Let's start a
-            <br />
-            <span style={{ color: "#CC0000" }}>conversation.</span>
+            Check Urmila’s availability
           </h2>
           <p
             style={{
@@ -131,7 +132,7 @@ export default function ContactSection() {
               maxWidth: "560px",
             }}
           >
-            Tell us about your conference, private gathering, leadership session or school visit.
+            Share your preferred dates, city and audience. Urmila will reply within 48 hours to discuss availability, format and fees.
           </p>
         </div>
 
@@ -379,7 +380,8 @@ export default function ContactSection() {
                   "Literacy Week",
                   "Assembly Talks",
                   "Student Workshops",
-                  "Educator Sessions",
+                  "Private client experiences",
+                  "Author talks and festivals",
                 ].map((item) => (
                   <div
                     key={item}

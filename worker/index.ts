@@ -154,6 +154,26 @@ const PRIVATE_META = {
   imageAlt: "Urmila Menon, host of Color-Coded Conversations",
 };
 
+const pages = new Map<string, typeof COMMUNITY_META>([
+  ["/community", COMMUNITY_META],
+  ["/color-coded-conversations", {
+    ...PRIVATE_META, image: "https://urmilamenon.com/media/harpers-bazaar-the-hari.jpeg",
+    imageWidth: "1400", imageHeight: "933", imageAlt: "Color-Coded Conversations at The Hari",
+  }],
+  ["/keynotes", {
+    ...COMMUNITY_META, url: "https://urmilamenon.com/keynotes",
+    title: "Leadership & AI Keynote Speaker Hong Kong | Urmila Menon", description: "Explore The Misfit Advantage and Leadership Communication in the Age of AI for conferences, executive teams and leadership programmes with Urmila Menon.", imageAlt: "Urmila Menon, speaker and author",
+  }],
+  ["/schools", {
+    ...COMMUNITY_META, url: "https://urmilamenon.com/schools",
+    title: "School Keynotes & Author Visits Hong Kong | Urmila Menon", description: "Compare student keynotes, Literacy Week visits, IB English and art workshops by age and duration with Hong Kong registered teacher and author Urmila Menon.", imageAlt: "Urmila Menon, speaker and author",
+  }],
+  ["/author", {
+    ...COMMUNITY_META, url: "https://urmilamenon.com/author",
+    title: "Color Coded by Urmila Menon | Author Talks & Festivals", description: "Explore Color Coded, invite author Urmila Menon to a literary festival or book an interactive session combining art, writing and storytelling.", imageAlt: "Urmila Menon, speaker and author",
+  }],
+]);
+
 function withPageMeta(response: Response, meta: typeof COMMUNITY_META): Response {
   return new HTMLRewriter()
     .on("title", {
@@ -212,13 +232,14 @@ export default {
     }
 
     const path = url.pathname.replace(/\/$/, "");
-    if (path === "/community" || path === "/color-coded-conversations") {
+    const meta = pages.get(path);
+    if (meta) {
       const response = await env.ASSETS.fetch(request);
       // Only rewrite the SPA shell — never a redirect or an error page.
       if (!response.headers.get("content-type")?.includes("text/html")) {
         return response;
       }
-      return withPageMeta(response, path === "/community" ? COMMUNITY_META : PRIVATE_META);
+      return withPageMeta(response, meta);
     }
 
     // Everything else is served by static assets (see run_worker_first in wrangler.jsonc).

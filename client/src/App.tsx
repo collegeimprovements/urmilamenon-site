@@ -6,7 +6,7 @@ import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Community from "./pages/Community";
-import Home, { PrivateEvents } from "./pages/Home";
+import Home, { PrivateEvents, Schools, Keynotes, Author } from "./pages/Home";
 
 // Global video autoplay manager — ensures ALL muted videos play as soon as they appear in the DOM.
 // Uses MutationObserver so it catches videos added by any component at any time.
@@ -88,6 +88,9 @@ function Router() {
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/color-coded-conversations"} component={PrivateEvents} />
+      <Route path="/schools" component={Schools} />
+      <Route path="/keynotes" component={Keynotes} />
+      <Route path="/author" component={Author} />
       <Route path={"/community"} component={Community} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}

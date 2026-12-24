@@ -1,36 +1,31 @@
-// Set VITE_SPEAKER_REEL_URL to the approved MP4 at build time.
-// The stage portrait stays in place until the reel is available.
 const reel = import.meta.env.VITE_SPEAKER_REEL_URL;
-const poster = "/media/tedx-stage-full-body_efe6e3c8.jpeg";
+const poster = import.meta.env.VITE_SPEAKER_POSTER_URL || "/media/tedx-hkust.jpeg";
 
 export default function HeroSection() {
   return (
-    <section id="home" className="container pt-28 lg:pt-36 pb-12 lg:pb-20">
-      <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-12 items-center">
-        <div className="min-w-0">
-          {reel ? (
-            <video controls playsInline preload="none" poster={poster} src={reel}
-              aria-label="Urmila Menon speaker reel" className="block w-full aspect-video bg-black">
-              {import.meta.env.VITE_SPEAKER_CAPTIONS_URL && (
-                <track kind="captions" srcLang="en" label="English" src={import.meta.env.VITE_SPEAKER_CAPTIONS_URL} />
-              )}
-            </video>
-          ) : (
-            <img src={poster} fetchPriority="high" className="w-full aspect-video object-cover object-[50%_35%]"
+    <section id="home" aria-label="Urmila Menon on stage" className="pt-16 md:pt-20">
+      <div className="relative aspect-video w-full bg-black">
+        {reel ? (
+          <video controls playsInline preload="none" poster={poster} src={reel}
+            onPlay={() => (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.("event", "speaker_reel_play")}
+            aria-label="Urmila Menon speaker reel" className="block w-full h-full object-contain">
+            {import.meta.env.VITE_SPEAKER_CAPTIONS_URL && (
+              <track kind="captions" srcLang="en" label="English" src={import.meta.env.VITE_SPEAKER_CAPTIONS_URL} />
+            )}
+          </video>
+        ) : (
+          <>
+            <img src={poster} fetchPriority="high" className="w-full h-full object-cover object-[50%_36%]"
               alt="Urmila Menon speaking at TEDx HKUST in Hong Kong" />
-          )}
-        </div>
-        <div>
-          <div className="section-label mb-4">Hong Kong · Keynote speaker</div>
-          <h1 className="text-5xl xl:text-7xl font-semibold tracking-tight">Urmila Menon</h1>
-          <p className="mt-4 text-xl font-semibold text-neutral-900">Who speaks up when everyone agrees with AI?</p>
-          <p className="mt-3">I help leaders and teams think independently, voice a different view and build trust across generations and cultures.</p>
-          <p className="mt-4 text-sm">TEDx speaker · #1 Amazon bestselling author · Founder of Menon Advisory</p>
-          <div className="mt-6 flex flex-wrap gap-4 items-center">
-            <a className="btn-red" href="#contact">Book Urmila</a>
-            <a href="#speaking" className="font-semibold underline underline-offset-4">Explore keynotes</a>
-          </div>
-        </div>
+            <div className="absolute inset-0 flex items-center pl-[6%] bg-linear-to-r from-black/90 via-black/15 to-transparent">
+              <div className="text-white">
+                <div className="tracking-[0.15em] uppercase text-[clamp(0.6rem,1vw,1rem)]">TEDx HKUST</div>
+                <div className="my-[2vw] leading-[1.02] text-[6vw] font-semibold" style={{fontFamily:"var(--font-display)"}}>The Misfit<br/>Advantage</div>
+                <a className="inline-flex items-center text-[clamp(0.75rem,1.3vw,1.25rem)] underline underline-offset-4 min-h-11" href="https://www.youtube.com/watch?v=YPSGRxD2bZc">Watch the TEDx talk ↗</a>
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

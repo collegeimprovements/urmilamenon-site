@@ -9,7 +9,7 @@
  */
 
 import { useEffect } from "react";
-import { useLocation } from "wouter";
+
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -76,7 +76,7 @@ function usePageMeta() {
 
 export default function Community() {
   usePageMeta();
-  const [, navigate] = useLocation();
+
 
   const heroRef = useScrollReveal(0.05) as React.RefObject<HTMLDivElement>;
   const posterRef = useScrollReveal(0.05) as React.RefObject<HTMLDivElement>;
@@ -144,8 +144,8 @@ export default function Community() {
                     Join the Waitlist
                   </FormLink>
                   <a
-                    href="/#book"
-                    onClick={(e) => { e.preventDefault(); navigate("/#book"); }}
+                    href="/author"
+                    onClick={(e) => { e.preventDefault(); window.location.assign("/author"); }}
                     className="btn-outline"
                     style={{ textDecoration: "none" }}
                   >

@@ -61,9 +61,9 @@ export default function LogoBar() {
       src={logo.src}
       alt={logo.name}
       style={{
-        height: `${logo.height}px`,
+        height: `min(13vw, ${logo.height}px)`,
         width: "auto",
-        maxWidth: "min(36vw, 180px)",
+        maxWidth: "min(26vw, 166px)",
         objectFit: "contain",
       }}
     />
@@ -71,11 +71,11 @@ export default function LogoBar() {
 
   return (
     <section
-      className="py-12 border-y"
+      className="py-5 md:py-7 border-y"
       style={{ backgroundColor: "#FFFFFF", borderColor: "#E5E5E5" }}
     >
       <div className="container">
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-3">
           {/* Label */}
           <div
             className="text-center"
@@ -92,7 +92,7 @@ export default function LogoBar() {
           </div>
           {/* Logo images */}
           <div className="flex flex-col gap-y-8">
-            <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
+            <div className="flex flex-wrap justify-center items-center gap-x-3 md:gap-x-6 gap-y-1">
               {TOP_ROW.filter(logo => logo.name !== "CUHK").map(renderLogo)}
               {BOTTOM_ROW.filter(logo => logo.name === "RTHK").map(renderLogo)}
             </div>

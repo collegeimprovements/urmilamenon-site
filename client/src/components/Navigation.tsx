@@ -21,10 +21,10 @@ const isActive = (href: string, location: string) =>
 
 // Hash entries stay in on-page section order so anchor jumps always move forward.
 const navLinks = [
-  { href: "#speaking", label: "Keynotes" },
+  { href: "/keynotes", label: "Keynotes" },
   { href: "/color-coded-conversations", label: "Experiences" },
-  { href: "#book", label: "Book" },
-  { href: "#programs", label: "Programs" },
+  { href: "/schools", label: "Schools" },
+  { href: "/author", label: "Author & Book" },
   { href: "#about", label: "About" },
   { href: COMMUNITY_PATH, label: "Community" },
 ];
@@ -60,7 +60,7 @@ export default function Navigation() {
     }
 
     if (location !== "/") {
-      if (location === "/color-coded-conversations" && href === "#contact") scrollToSection(href);
+      if (href === "#contact" && document.getElementById("contact")) scrollToSection(href);
       else window.location.assign(`/${href}`);
       return;
     }
@@ -94,7 +94,7 @@ export default function Navigation() {
             <a
               href="/"
               onClick={(e) => { e.preventDefault(); handleHomeClick(); }}
-              className="flex flex-col leading-none"
+              className="flex flex-col leading-none max-[365px]:scale-90 origin-left"
               aria-label="Urmila Menon — Home"
             >
               <span
@@ -125,7 +125,7 @@ export default function Navigation() {
             </a>
 
             {/* Desktop Nav */}
-            <ul className="hidden md:flex items-center gap-8">
+            <ul className="hidden xl:flex items-center gap-6">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   {/* Real hrefs, so these are crawlable and cmd-clickable; the
@@ -154,9 +154,9 @@ export default function Navigation() {
 
             {/* Desktop CTA */}
             <a
-              href="/#contact"
+              href={location === "/community" ? "/#contact" : "#contact"}
               onClick={(e) => { e.preventDefault(); handleNavClick("#contact"); }}
-              className="hidden md:inline-flex items-center gap-2"
+              className="inline-flex min-h-11 items-center ml-auto mr-2 xl:mx-0 whitespace-nowrap px-2 sm:px-6 py-2"
               style={{
                 fontFamily: "'Inter', sans-serif",
                 fontWeight: 600,
@@ -165,7 +165,7 @@ export default function Navigation() {
                 textTransform: "uppercase",
                 color: "#FFFFFF",
                 backgroundColor: "#CC0000",
-                padding: "0.625rem 1.5rem",
+
                 transition: "background-color 180ms",
                 textDecoration: "none",
               }}
@@ -178,7 +178,7 @@ export default function Navigation() {
             {/* Mobile hamburger */}
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              className="md:hidden flex flex-col gap-1.5 p-2"
+              className="xl:hidden flex flex-col gap-1.5 p-2"
               aria-label="Toggle menu"
             >
               {[0, 1, 2].map((i) => (
@@ -201,7 +201,7 @@ export default function Navigation() {
 
       {/* Mobile Menu */}
       <div
-        className="fixed inset-0 z-40 md:hidden flex flex-col transition-all duration-300"
+        className="fixed inset-0 z-40 xl:hidden flex flex-col transition-all duration-300"
         style={{
           backgroundColor: "#FFFFFF",
           opacity: menuOpen ? 1 : 0,
@@ -236,7 +236,7 @@ export default function Navigation() {
             </a>
           ))}
           <a
-            href="/#contact"
+            href={location === "/community" ? "/#contact" : "#contact"}
             onClick={(e) => { e.preventDefault(); handleNavClick("#contact"); setMenuOpen(false); }}
             style={{
               fontFamily: "'Inter', sans-serif",
