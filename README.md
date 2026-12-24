@@ -24,8 +24,9 @@ npx wrangler dev     # runs the Worker + assets locally (email is simulated, not
 ```
 
 ## Build & Deploy
-Every push or merge to `main` is built and published to the live site by
-`.github/workflows/deploy.yml`. Other branches are not deployed.
+Changes reach `main` through a pull request (no approval needed); direct pushes are blocked.
+Every merge is built and published to the live site by `.github/workflows/deploy.yml`.
+Other branches are not deployed.
 
 Each deployment is tagged `live-<date>.<run number>` (e.g. `live-2026-12-24.1`), both as a
 git tag on the deployed commit and as the version tag in Cloudflare
@@ -45,7 +46,7 @@ The custom domains (`urmilamenon.com`, `www.urmilamenon.com`) are declared in
 ## Editing content
 All page content is in `client/src/components/sections/*.tsx`. Media lives in
 `client/public/media/` and is referenced as `/media/<file>`. To add an image/video,
-drop the file in that folder and reference it; push to `main` to publish.
+drop the file in that folder and reference it; merge to `main` to publish.
 
 > Note: Cloudflare static assets have a **25 MiB per-file limit**. Keep videos under that
 > (the Green Women reel was compressed to ~15 MB / 720p for this reason).
