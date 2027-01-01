@@ -54,6 +54,7 @@ export default function BooksSection() {
         {/* Section header */}
         <div ref={headingRef as any} className="mb-14 md:mb-16">
           <div className="section-label mb-5">The Book</div>
+          <a className="underline" href="/media/UrmilaMenonAuthortalk_1eb53d51.pdf">Download the author talk profile (PDF)</a>
           <h2
             style={{
               fontFamily: "'Playfair Display', Georgia, serif",
@@ -447,7 +448,7 @@ export default function BooksSection() {
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-7">
-                <div className="section-label mb-4">Something New Is Coming</div>
+                <div className="section-label mb-4">Beyond the book</div>
                 <h3
                   style={{
                     fontFamily: "'Playfair Display', Georgia, serif",
@@ -470,8 +471,7 @@ export default function BooksSection() {
                     maxWidth: "48ch",
                   }}
                 >
-                  A community for women to become the author of their own life. The
-                  waitlist is open now.
+                  A place for women across generations to share the stories behind the book’s themes of identity and belonging.
                 </p>
               </div>
 

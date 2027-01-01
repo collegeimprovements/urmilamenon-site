@@ -25,9 +25,9 @@ export const COMMUNITY_POSTER_WEBP = "/media/color-coded-community_77bbbc61.webp
 export const COMMUNITY_POSTER_JPG = "/media/color-coded-community_77bbbc61.jpg";
 
 export const COMMUNITY_MILESTONES = [
-  { label: "Launching", value: "August 2026" },
-  { label: "First Gathering", value: "September 2026" },
-  { label: "Anniversary Event", value: "18 November 2026" },
+  { label: "Book published", value: "November 2025" },
+  { label: "Bookazine launch", value: "January 2026" },
+  { label: "Anniversary at The Hari", value: "11 November 2026" },
 ] as const;
 
 /**

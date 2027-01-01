@@ -11,6 +11,7 @@ import { toast } from "sonner";
 
 const enquiryTypes = [
   { value: "keynote", label: "Keynote Speaking" },
+  { value: "private", label: "Color-Coded Conversations — Private Experience" },
   { value: "workshop", label: "Workshop or Masterclass" },
   { value: "schools", label: "Schools & Universities" },
   { value: "panel", label: "Conversation or Panel" },
@@ -18,7 +19,7 @@ const enquiryTypes = [
   { value: "other", label: "Other" },
 ];
 
-export default function ContactSection() {
+export default function ContactSection({ initialType = "" }: { initialType?: string }) {
   const headingRef = useScrollReveal(0.2) as React.RefObject<HTMLDivElement>;
   const formRef = useScrollReveal(0.1) as React.RefObject<HTMLDivElement>;
   const sideRef = useScrollReveal(0.15) as React.RefObject<HTMLDivElement>;
@@ -27,7 +28,7 @@ export default function ContactSection() {
     name: "",
     organisation: "",
     email: "",
-    type: "",
+    type: initialType,
     eventDate: "",
     message: "",
     company_website: "", // honeypot — real users never fill this
@@ -54,8 +55,11 @@ export default function ContactSection() {
         const data = await res.json().catch(() => ({}));
         throw new Error((data && data.error) || `Request failed (${res.status})`);
       }
+      (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.("event", "generate_lead", {
+        engagement_type: form.type, page_path: window.location.pathname
+      });
       toast.success("Thank you — your enquiry has been sent. Urmila will be in touch within 48 hours.");
-      setForm({ name: "", organisation: "", email: "", type: "", eventDate: "", message: "", company_website: "" });
+      setForm({ name: "", organisation: "", email: "", type: initialType, eventDate: "", message: "", company_website: "" });
     } catch (err) {
       toast.error(
         "Sorry, something went wrong sending your enquiry. Please email hello@urmilamenon.com directly."
@@ -117,9 +121,7 @@ export default function ContactSection() {
               marginBottom: "1rem",
             }}
           >
-            Let's start a
-            <br />
-            <span style={{ color: "#CC0000" }}>conversation.</span>
+            Check Urmila’s availability
           </h2>
           <p
             style={{
@@ -130,7 +132,7 @@ export default function ContactSection() {
               maxWidth: "560px",
             }}
           >
-            Whether you are planning a conference, a leadership retreat, a school program, or a panel discussion — Urmila would love to hear about your event and explore how she can contribute.
+            Share your preferred dates, city and audience. Urmila will reply within 48 hours to discuss availability, format and fees.
           </p>
         </div>
 
@@ -241,7 +243,7 @@ export default function ContactSection() {
                   name="message"
                   value={form.message}
                   onChange={handleChange}
-                  placeholder="Describe your audience, event theme, and what you're hoping Urmila can bring to the room..."
+                  placeholder="City, guest count, event goals and indicative budget (if known)"
                   rows={4}
                   style={{ ...inputStyle, resize: "none" }}
                   onFocus={focusRed}
@@ -378,7 +380,8 @@ export default function ContactSection() {
                   "Literacy Week",
                   "Assembly Talks",
                   "Student Workshops",
-                  "Educator Sessions",
+                  "Private client experiences",
+                  "Author talks and festivals",
                 ].map((item) => (
                   <div
                     key={item}
