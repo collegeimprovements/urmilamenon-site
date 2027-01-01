@@ -17163,12 +17163,52 @@ function Js(o) {
     u !== o && !u.paused && u.pause();
   });
 }
+function mobileReel() {
+  return window.matchMedia("(pointer: coarse) and (max-width: 1024px)").matches;
+}
+function playSpeakerReel(video, retry) {
+  if (!video) return;
+  video.play().catch(error => {
+    if (error.name === "NotAllowedError" && video.paused) retry?.();
+  });
+  // Keep the fullscreen request synchronous with the tap. On iPhone the
+  // native player takes over on play when playsInline is absent.
+  if (!mobileReel() || document.fullscreenElement || video.webkitDisplayingFullscreen) return;
+  try {
+    if (video.requestFullscreen && document.fullscreenEnabled) {
+      video.requestFullscreen().catch(() => {});
+    } else if (video.webkitEnterFullscreen && video.readyState >= 1) {
+      video.webkitEnterFullscreen();
+    }
+  } catch { /* Native controls remain available when fullscreen is denied. */ }
+}
 function er({ src: o, poster: u, label: c, wide: f = !1, hero: h = !1 }) {
   if(!o)return s.jsx("img",{src:u,alt:c,loading:"lazy",className:"w-full aspect-video object-contain"})
   const y = L.useRef(null),
     [b, w] = L.useState(!1),
     E = L.useRef(!1);
   return (
+    L.useLayoutEffect(() => {
+      if (!h) return;
+      const video = y.current;
+      let requested = false;
+      const release = () => {
+        if (!requested) return;
+        requested = false;
+        try { screen.orientation.unlock(); } catch {}
+      };
+      const changed = () => {
+        if (document.fullscreenElement !== video) return release();
+        if (!mobileReel() || !screen.orientation?.lock) return;
+        requested = true;
+        try { screen.orientation.lock("landscape").catch(() => {}); } catch {}
+      };
+      document.addEventListener("fullscreenchange", changed);
+      return () => {
+        document.removeEventListener("fullscreenchange", changed);
+        release();
+      };
+    }, [h]),
     L.useEffect(() => {
       const N = y.current;
       if (!N || !window.IntersectionObserver) return;
@@ -17177,7 +17217,7 @@ function er({ src: o, poster: u, label: c, wide: f = !1, hero: h = !1 }) {
         k = !1;
       const B = () => {
           if (!_ || document.hidden) {
-            document.fullscreenElement || N.pause();
+            document.fullscreenElement || N.webkitDisplayingFullscreen || N.pause();
             return;
           }
           (h && E.current) || m ||
@@ -17224,7 +17264,7 @@ function er({ src: o, poster: u, label: c, wide: f = !1, hero: h = !1 }) {
         s.jsx("video", {
           ref: y,
           "data-native-player":h?"reel":undefined,
-          playsInline: !0,
+          playsInline: !(h && mobileReel()),
           controls: !0,
           loop: !h,
           autoPlay:h,
@@ -17246,7 +17286,7 @@ function er({ src: o, poster: u, label: c, wide: f = !1, hero: h = !1 }) {
             type: "button",
             className:
               "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-red-700 text-white px-4 py-3 font-semibold text-sm md:text-base cursor-pointer",
-            onClick: () => {y.current.muted=false;y.current.play().catch(()=>w(true))},
+            onClick: () => {y.current.muted=false;h ? playSpeakerReel(y.current,()=>w(true)) : y.current.play().catch(()=>w(true))},
             children: "▶ Play with sound",
           }),
       ],
@@ -17273,7 +17313,7 @@ function Wu() {
         }
       });
     } finally {openingReel=false}
-    document.querySelector('video[data-native-player="reel"]')?.play().catch(()=>{});
+    playSpeakerReel(document.querySelector('video[data-native-player="reel"]'));
   }
   return s.jsxs("section", {
     id: "home",
@@ -18252,6 +18292,12 @@ function Tx() {
 }
 const Ep =
   "Urmila Menon is a Hong Kong-based keynote speaker, TEDx speaker, bestselling author and founder of Menon Advisory. She works with organisations on leadership communication, human agency and human connection in the age of AI.";
+function SpeakerIntro() {
+  return s.jsxs(L.Fragment, {children:[
+    s.jsx("h1", {className:sl, children:"Urmila Menon · Hong Kong keynote speaker"}),
+    s.jsx("p", {className:"promise32",children:"I help leaders and teams think independently, communicate with confidence and make better decisions in a world increasingly shaped by AI."}),
+  ]});
+}
 function Ex() {
   return s.jsxs(ii, {
     reel: !0,
@@ -18260,11 +18306,7 @@ function Ex() {
       s.jsxs("div", {
         className: "container py-10",
         children: [
-          s.jsx("h1", {
-            className: ni,
-            children: "Urmila Menon · Keynote Speaker Reel",
-          }),
-          s.jsx("p", { className: "max-w-3xl text-lg my-5", children: Ep }),
+          s.jsx(SpeakerIntro, {}),
           s.jsxs("details", {
             children: [
               s.jsx("summary", {
@@ -22176,19 +22218,7 @@ function L2() {
                   children:
                     "Hong Kong · Keynote & TEDx speaker",
                 }),
-                s.jsxs("h1", {
-                  className: sl,
-                  children: [
-                    "Urmila Menon",
-                    s.jsx("span", {
-                      className: "sr-only",
-                      children: " · Hong Kong keynote speaker",
-                    }),
-                  ],
-                }),
-                s.jsx("p", {
-                  className:"promise32",children:"I help leaders and teams think independently, communicate with confidence and make better decisions in a world increasingly shaped by AI.",
-                }),
+                s.jsx(SpeakerIntro, {}),
                 s.jsxs("div",{className:"quick-paths",children:[
  s.jsx("a",{href:"/keynotes",children:"Keynotes & workshops →"}),
  s.jsx("a",{href:Wa.iwd,children:"International Women’s Day →"}),
