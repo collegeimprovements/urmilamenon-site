@@ -17,10 +17,8 @@
     "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
-    // Videos go through the Worker because static assets don't serve byte
-    // ranges (see handleVideo in worker/index.ts). Everything else is served
-    // straight from the asset layer.
-    "run_worker_first": ["/api/*", "/media/*.mp4"]
+    // Canonicalise both production hosts and secure every response before serving assets.
+    "run_worker_first": true
   },
   "send_email": [
     {

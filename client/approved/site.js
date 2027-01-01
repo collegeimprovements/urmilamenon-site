@@ -14357,7 +14357,7 @@ function cb() {
   return (o(), (Du.exports = rb()), Du.exports);
 }
 var ub = cb();
-const fb = {"/media/writing.webp": "/responsive/writing.webp.webp 680w, /media/writing.webp 1150w", "/media/event-1.webp": "/responsive/event-1.webp.webp 680w, /media/event-1.webp 1500w", "/media/event-17.webp": "/responsive/event-17.webp.webp 680w, /media/event-17.webp 998w", "/media/first.webp": "/responsive/first.webp.webp 680w, /media/first.webp 1150w", "/media/event-19.webp": "/responsive/event-19.webp.webp 680w, /media/event-19.webp 1500w", "/media/event-13.webp": "/responsive/event-13.webp.webp 680w, /media/event-13.webp 1244w", "/media/dara.webp": "/responsive/dara.webp.webp 680w, /media/dara.webp 1491w", "/media/book-talking.webp": "/responsive/book-talking.webp.webp 680w, /media/book-talking.webp 1380w", "/media/book-audience.webp": "/responsive/book-audience.webp.webp 680w, /media/book-audience.webp 1380w", "/media/bazaar-portrait.jpg": "/responsive/bazaar-portrait.jpg.webp 680w, /media/bazaar-portrait.jpg 1131w", "/media/color-coded-community_77bbbc61.jpg": "/responsive/color-coded-community_77bbbc61.jpg.webp 680w, /media/color-coded-community_77bbbc61.jpg 1080w", "/media/book-group.jpg": "/responsive/book-group.jpg.webp 680w, /media/book-group.jpg 2048w", "/media/event-4.webp": "/responsive/event-4.webp.webp 680w, /media/event-4.webp 1500w", "/media/YRF-2027-3.png": "/responsive/YRF-2027-3.png.webp 680w, /media/YRF-2027-3.png 1080w", "/media/walk.webp": "/responsive/walk.webp.webp 680w, /media/walk.webp 1080w", "/media/event-25.webp": "/responsive/event-25.webp.webp 680w, /media/event-25.webp 1550w", "/media/sparks-misfit.webp": "/responsive/sparks-misfit.webp.webp 680w, /media/sparks-misfit.webp 1380w", "/media/friends.webp": "/responsive/friends.webp.webp 680w, /media/friends.webp 1140w", "/media/event-2.webp": "/responsive/event-2.webp.webp 680w, /media/event-2.webp 1500w", "/media/iyacc-urmila.webp": "/responsive/iyacc-urmila.webp.webp 680w, /media/iyacc-urmila.webp 1000w", "/media/IMG_3183.webp": "/responsive/IMG_3183.webp.webp 680w, /media/IMG_3183.webp 1620w", "/media/event-16.webp": "/responsive/event-16.webp.webp 680w, /media/event-16.webp 1500w", "/media/IMG_3212.webp": "/responsive/IMG_3212.webp.webp 680w, /media/IMG_3212.webp 1620w", "/media/YRF-2027-1.png": "/responsive/YRF-2027-1.png.webp 680w, /media/YRF-2027-1.png 1080w", "/media/green-readers.webp": "/responsive/green-readers.webp.webp 680w, /media/green-readers.webp 1213w", "/media/event-22.webp": "/responsive/event-22.webp.webp 680w, /media/event-22.webp 1550w", "/media/author_photo.jpg": "/responsive/author_photo.jpg.webp 680w, /media/author_photo.jpg 1648w", "/media/sparks-audience.webp": "/responsive/sparks-audience.webp.webp 680w, /media/sparks-audience.webp 1380w", "/media/event-7.webp": "/responsive/event-7.webp.webp 680w, /media/event-7.webp 1303w", "/media/album29.webp": "/responsive/album29.webp.webp 680w, /media/album29.webp 1600w", "/media/YRF-2027-2.png": "/responsive/YRF-2027-2.png.webp 680w, /media/YRF-2027-2.png 1080w", "/media/green-room.webp": "/responsive/green-room.webp.webp 680w, /media/green-room.webp 1220w", "/media/table.webp": "/responsive/table.webp.webp 680w, /media/table.webp 1120w", "/media/book-author.webp": "/responsive/book-author.webp.webp 680w, /media/book-author.webp 916w", "/media/event-5.webp": "/responsive/event-5.webp.webp 680w, /media/event-5.webp 1500w", "/media/event-15.webp": "/responsive/event-15.webp.webp 680w, /media/event-15.webp 1500w"};
+const fb = {"/media/writing.webp": "/responsive/writing.webp.webp 680w, /media/writing.webp 1150w", "/media/event-1.webp": "/responsive/event-1.webp.webp 680w, /media/event-1.webp 1500w", "/media/event-17.webp": "/responsive/event-17.webp.webp 680w, /media/event-17.webp 998w", "/media/first.webp": "/responsive/first.webp.webp 680w, /media/first.webp 1150w", "/media/event-19.webp": "/responsive/event-19.webp.webp 680w, /media/event-19.webp 1500w", "/media/event-13.webp": "/responsive/event-13.webp.webp 680w, /media/event-13.webp 1244w", "/media/dara.webp": "/responsive/dara.webp.webp 680w, /media/dara.webp 1491w", "/media/book-talking.webp": "/responsive/book-talking.webp.webp 680w, /media/book-talking.webp 1380w", "/media/book-audience.webp": "/responsive/book-audience.webp.webp 680w, /media/book-audience.webp 1380w", "/media/bazaar-portrait.jpg": "/responsive/bazaar-portrait.jpg.webp 680w, /media/bazaar-portrait.jpg 1131w", "/media/color-coded-community_77bbbc61.jpg": "/responsive/color-coded-community_77bbbc61.jpg.webp 680w, /media/color-coded-community_77bbbc61.jpg 1080w", "/media/book-group.jpg": "/responsive/book-group.jpg.webp 680w, /media/book-group.jpg 1600w", "/media/event-4.webp": "/responsive/event-4.webp.webp 680w, /media/event-4.webp 1500w", "/media/YRF-2027-3.png": "/responsive/YRF-2027-3.png.webp 680w, /media/YRF-2027-3.png 1080w", "/media/walk.webp": "/responsive/walk.webp.webp 680w, /media/walk.webp 1080w", "/media/event-25.webp": "/responsive/event-25.webp.webp 680w, /media/event-25.webp 1550w", "/media/sparks-misfit.webp": "/responsive/sparks-misfit.webp.webp 680w, /media/sparks-misfit.webp 1380w", "/media/friends.webp": "/responsive/friends.webp.webp 680w, /media/friends.webp 1140w", "/media/event-2.webp": "/responsive/event-2.webp.webp 680w, /media/event-2.webp 1500w", "/media/iyacc-urmila.webp": "/responsive/iyacc-urmila.webp.webp 680w, /media/iyacc-urmila.webp 1000w", "/media/IMG_3183.webp": "/responsive/IMG_3183.webp.webp 680w, /media/IMG_3183.webp 1620w", "/media/event-16.webp": "/responsive/event-16.webp.webp 680w, /media/event-16.webp 1500w", "/media/IMG_3212.webp": "/responsive/IMG_3212.webp.webp 680w, /media/IMG_3212.webp 1620w", "/media/YRF-2027-1.png": "/responsive/YRF-2027-1.png.webp 680w, /media/YRF-2027-1.png 1080w", "/media/green-readers.webp": "/responsive/green-readers.webp.webp 680w, /media/green-readers.webp 1213w", "/media/event-22.webp": "/responsive/event-22.webp.webp 680w, /media/event-22.webp 1550w", "/media/author_photo.jpg": "/responsive/author_photo.jpg.webp 680w, /media/author_photo.jpg 1648w", "/media/sparks-audience.webp": "/responsive/sparks-audience.webp.webp 680w, /media/sparks-audience.webp 1380w", "/media/event-7.webp": "/responsive/event-7.webp.webp 680w, /media/event-7.webp 1303w", "/media/album29.webp": "/responsive/album29.webp.webp 680w, /media/album29.webp 1600w", "/media/YRF-2027-2.png": "/responsive/YRF-2027-2.png.webp 680w, /media/YRF-2027-2.png 1080w", "/media/green-room.webp": "/responsive/green-room.webp.webp 680w, /media/green-room.webp 1220w", "/media/table.webp": "/responsive/table.webp.webp 680w, /media/table.webp 1120w", "/media/book-author.webp": "/responsive/book-author.webp.webp 680w, /media/book-author.webp 916w", "/media/event-5.webp": "/responsive/event-5.webp.webp 680w, /media/event-5.webp 1500w", "/media/event-15.webp": "/responsive/event-15.webp.webp 680w, /media/event-15.webp 1500w"};
 function Ee({ src: o, sizes: u, ...c }) {
   const h =
     !(typeof window < "u" && window.location.protocol === "file:") &&
@@ -14809,7 +14809,7 @@ function mo() {
                     style: {
                       fontFamily: "'Inter', sans-serif",
                       fontWeight: 600,
-                      fontSize: "clamp(8px, 2.4vw, 10px)",
+                      fontSize: "clamp(11px, 2.85vw, 12px)",
                       letterSpacing: "0.1em",
                       textTransform: "uppercase",
                       color: "#CC0000",
@@ -14821,7 +14821,7 @@ function mo() {
               }),
               s.jsx(MenuLinks,{path:h,close:()=>f(false)}),
               s.jsx("a", {
-                href: h === "/community" ? "/#contact" : "#contact",
+                href: ["/community","/privacy","/404"].includes(h) ? "/#contact" : "#contact",
                 onClick: (w) => {
                   (w.preventDefault(), y("#contact"));
                 },
@@ -14884,15 +14884,6 @@ function mo() {
             className: "max-w-xl mx-auto px-6 pt-5 pb-12",
             children: [
               s.jsx(MenuLinks,{mobile:true,path:h,close:()=>f(false)}),
-              s.jsx("a", {
-                href: h === "/community" ? "/#contact" : "#contact",
-                onClick: (w) => {
-                  (w.preventDefault(), y("#contact"));
-                },
-                className:
-                  "mt-8 flex justify-center bg-red-700 text-white py-4 font-semibold text-lg",
-                children: "Book Urmila",
-              }),
             ],
           }),
         }),
@@ -14907,7 +14898,7 @@ function Db(o) {
   u?.("event", "waitlist_click", { placement: o });
 }
 const Qg =
-    "https://www.linkedin.com/in/urmila-menon?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+    "https://www.linkedin.com/in/urmila-menon",
   Rb = [
     {href:"/color-coded-conversations",label:"Experiences"},
     {href:"/corporate-workshops",label:"Corporate workshops"},
@@ -14929,6 +14920,7 @@ const Qg =
     { href: "#about", label: "About" },
     { href: "/insights", label: "Insights" },
     { href: "#contact", label: "Contact" },
+    { href: "/privacy", label: "Privacy notice" },
   ],
   Ub = (o) => (o.startsWith("#") ? `/${o}` : o);
 function ho() {
@@ -15030,7 +15022,7 @@ function ho() {
                       }),
                     }),
                     s.jsx("a", {
-                      href: "https://www.instagram.com/urmimenon?igsh=d2lscm43YnB2aG4z&utm_source=qr",
+                      href: "https://www.instagram.com/urmimenon",
                       target: "_blank",
                       rel: "noopener noreferrer",
                       "aria-label": "Instagram",
@@ -15067,7 +15059,7 @@ function ho() {
                       }),
                     }),
                     s.jsx("a", {
-                      href: "https://substack.com/@urmilamenon?r=2hxtwc&utm_campaign=profile&utm_medium=profile-page",
+                      href: "https://substack.com/@urmilamenon",
                       target: "_blank",
                       rel: "noopener noreferrer",
                       "aria-label": "Substack",
@@ -16878,6 +16870,10 @@ function Ps({ initialType: o = "" }) {
                       }),
                     ],
                   }),
+                  s.jsxs("p",{className:"text-sm leading-relaxed",children:[
+                    "Urmila uses your details to respond to your enquiry. Name, email and engagement type are required. Other fields are optional. ",
+                    s.jsx("a",{className:kt,href:"/privacy",target:"_blank",rel:"noopener",children:"Privacy notice (opens in a new tab)"})
+                  ]}),
                   s.jsxs("div", {
                     className: "flex items-center gap-6 pt-2",
                     children: [
@@ -16991,7 +16987,7 @@ function Ps({ initialType: o = "" }) {
                       className: "flex gap-3",
                       children: [
                         s.jsx("a", {
-                          href: "https://www.linkedin.com/in/urmila-menon?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+                          href: "https://www.linkedin.com/in/urmila-menon",
                           target: "_blank",
                           rel: "noopener noreferrer",
                           "aria-label": "LinkedIn",
@@ -17029,7 +17025,7 @@ function Ps({ initialType: o = "" }) {
                           }),
                         }),
                         s.jsx("a", {
-                          href: "https://www.instagram.com/urmimenon?igsh=d2lscm43YnB2aG4z&utm_source=qr",
+                          href: "https://www.instagram.com/urmimenon",
                           target: "_blank",
                           rel: "noopener noreferrer",
                           "aria-label": "Instagram",
@@ -17067,7 +17063,7 @@ function Ps({ initialType: o = "" }) {
                           }),
                         }),
                         s.jsx("a", {
-                          href: "https://substack.com/@urmilamenon?r=2hxtwc&utm_campaign=profile&utm_medium=profile-page",
+                          href: "https://substack.com/@urmilamenon",
                           target: "_blank",
                           rel: "noopener noreferrer",
                           "aria-label": "Substack",
@@ -17301,7 +17297,7 @@ const px = {
   book: [
     "Bookazine",
     "Color Coded book launch · 1 min 20 sec",
-    "WhatsAppVideo2026-07-05at10.30.53AM_0db8b2de.mp4",
+    "bookazine-launch.mp4",
     "book-launch-community_7ad37e6b.jpeg",
   ],
   interview: [
@@ -17324,7 +17320,7 @@ function tr({ kind: o, portrait: u = !1 }) {
     _ = L.useRef(null),
     m = o === "bazaar",
     k = m ? void 0 : "/media/" + h,
-    B = "https://drive.google.com/file/d/117itPf9sTt3NEokf2MgQ7ZVMvrRXWktL/",
+    B = "https://www.youtube.com/shorts/pG1fBaK-ioo",
     D = u && o === "book" ? "/media/book-cover-launch.webp" : "/media/" + y;
   return u && k
     ? s.jsxs("figure", {
@@ -17379,7 +17375,7 @@ function tr({ kind: o, portrait: u = !1 }) {
                   children: [
                     s.jsx("a", {
                       className: "underline underline-offset-4 py-2",
-                      href: B + "view",
+                      href: B,
                       target: "_blank",
                       rel: "noopener noreferrer",
                       children: "Film with voiceover ↗",
@@ -17408,7 +17404,7 @@ function tr({ kind: o, portrait: u = !1 }) {
                   m
                     ? s.jsx("a", {
                         className: "underline",
-                        href: B + "view",
+                        href: B,
                         target: "_blank",
                         rel: "noopener noreferrer",
                         children: "Open film ↗",
@@ -17444,7 +17440,7 @@ function tr({ kind: o, portrait: u = !1 }) {
                     : s.jsx("iframe", {
                         className: "w-full h-full border-0",
                         title: f,
-                        src: B + "preview",
+                        src: "https://www.youtube-nocookie.com/embed/pG1fBaK-ioo?playsinline=1&autoplay=1",
                         allowFullScreen: !0,
                         allow: "autoplay; fullscreen",
                       }),
@@ -17461,7 +17457,7 @@ function jp() {
         wide: !0,
         label: "Hong Kong Academy school visit",
         poster: "/media/hka-assembly_adaaf891.jpeg",
-        src: "/media/WhatsAppVideo2026-07-05at10.32.47AM_cd0f58d9.mp4",
+        src: "/media/hong-kong-academy.mp4",
       }),
       s.jsx("figcaption", {
         className: "text-sm font-semibold mt-3",
@@ -18478,7 +18474,7 @@ const Ju = [
     source:
       "https://www.harpersbazaar.com.hk/art-and-design/color-coded-conversation-urmila-menon",
     topic: "Color-Coded Conversations",
-    title: "What can a color tell you that a job title can’t?",
+    title: "What can a colour tell you that a job title can’t?",
     paragraphs: [
       "At The Hari, I opened our anniversary evening with Harper’s BAZAAR Hong Kong by sharing why I wrote Color Coded. Then it was the guests’ turn to tell their stories.",
       "I asked each guest to choose the colour that felt most like them that evening. Their table companions went first, sharing what they imagined the colour said about them. Then the person who chose it had the floor.",
@@ -20756,62 +20752,39 @@ const b2 = lr("TriangleAlert", [
   ["path", { d: "M12 9v4", key: "juzpu7" }],
   ["path", { d: "M12 17h.01", key: "p32p05" }],
 ]);
-function lp() {
-  const [, o] = $s(),
-    u = () => {
-      o("/");
-    };
-  return s.jsx("div", {
-    className:
-      "min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100",
-    children: s.jsx(f2, {
-      className:
-        "w-full max-w-lg mx-4 shadow-lg border-0 bg-white/80 backdrop-blur-sm",
-      children: s.jsxs(d2, {
-        className: "pt-8 pb-8 text-center",
-        children: [
-          s.jsx("div", {
-            className: "flex justify-center mb-6",
-            children: s.jsxs("div", {
-              className: "relative",
-              children: [
-                s.jsx("div", {
-                  className:
-                    "absolute inset-0 bg-red-100 rounded-full animate-pulse",
-                }),
-                s.jsx(p2, { className: "relative h-16 w-16 text-red-500" }),
-              ],
-            }),
-          }),
-          s.jsx("h1", {
-            className: "text-4xl font-bold text-slate-900 mb-2",
-            children: "404",
-          }),
-          s.jsx("h2", {
-            className: "text-xl font-semibold text-slate-700 mb-4",
-            children: "Page Not Found",
-          }),
-          s.jsxs("p", {
-            className: "text-slate-600 mb-8 leading-relaxed",
-            children: [
-              "Sorry, the page you are looking for doesn't exist.",
-              s.jsx("br", {}),
-              "It may have been moved or deleted.",
-            ],
-          }),
-          s.jsx("div", {
-            className: "flex flex-col sm:flex-row gap-3 justify-center",
-            children: s.jsxs(u2, {
-              onClick: u,
-              className:
-                "bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg",
-              children: [s.jsx(y2, { className: "w-4 h-4 mr-2" }), "Go Home"],
-            }),
-          }),
-        ],
-      }),
-    }),
-  });
+function infoPage(title,content){
+  return s.jsxs(s.Fragment,{children:[
+    s.jsx(mo,{}),
+    s.jsx("main",{className:"container info-page",children:s.jsxs("article",{children:[
+      s.jsx("h1",{className:ni,children:title}),...content
+    ]})}),
+    s.jsx(ho,{})
+  ]})
+}
+function privacyNotice(){
+  return infoPage("Privacy notice",[
+    s.jsx("p",{children:"Urmila Menon, trading as Menon Advisory in Hong Kong, handles enquiries sent through urmilamenon.com."}),
+    s.jsx("h2",{children:"When you enquire"}),
+    s.jsx("p",{children:"Your name, email address and engagement type are required so Urmila can respond. If you choose to include your organisation, event date, audience size, venue, budget, referral source or message, Urmila uses those details to discuss and plan your event. Please leave out sensitive personal information."}),
+    s.jsx("p",{children:"Cloudflare delivers the form to Urmila’s email inbox. Google provides the email service. Correspondence may be kept in that inbox to follow up on your request and manage any resulting booking."}),
+    s.jsx("h2",{children:"Analytics and video"}),
+    s.jsx("p",{children:"Google Analytics uses cookies and device identifiers to measure visits, referrals, link clicks, downloads and reel plays. When you enquire, the site reports the engagement type, referral category and page to Google Analytics. It does not send your name, email address or message as analytics events."}),
+    s.jsx("p",{children:"Cloudflare provides hosting, security and performance measurement. It processes request information such as IP addresses, browser details and pages visited. Embedded YouTube videos may also send device and playback information to Google. These providers may process information outside Hong Kong."}),
+    s.jsxs("p",{children:["You can manage cookies in your browser or use the ",s.jsx("a",{href:"https://tools.google.com/dlpage/gaoptout",children:"Google Analytics opt-out add-on"}),"."]}),
+    s.jsx("h2",{children:"Your information"}),
+    s.jsxs("p",{children:["For questions or to request access to, correction of or deletion of your personal information, contact Urmila Menon at ",s.jsx("a",{href:"mailto:hello@urmilamenon.com",children:"hello@urmilamenon.com"}),"."]})
+  ])
+}
+function lp(){
+  return infoPage("Page not found",[
+    s.jsx("p",{children:"The link may be out of date. You can find Urmila’s talks and workshops below or get in touch about your event."}),
+    s.jsxs("div",{className:"flex flex-wrap gap-5 items-center",children:[
+      s.jsx("a",{href:"/",children:"Home"}),
+      s.jsx("a",{href:"/keynotes",children:"Keynotes and workshops"}),
+      s.jsx("a",{href:"/speaker-reel",children:"Watch the speaker reel"}),
+      s.jsx("a",{href:"/#contact",className:"btn-red",children:"Book Urmila"})
+    ]})
+  ])
 }
 class x2 extends L.Component {
   constructor(u) {
@@ -20992,7 +20965,7 @@ function C2() {
                     s.jsxs("p", {
                       className: "mt-4 mb-6",
                       children: [
-                        "At a table with women you’ve just met, pick a color, write for a few minutes and share as much as you like. Urmila hosts these small gatherings around prompts from her book ",
+                        "At a table with women you’ve just met, pick a colour, write for a few minutes and share as much as you like. Urmila hosts these small gatherings around prompts from her book ",
                         s.jsx("a", {
                           href: "/author",
                           className: "underline",
@@ -21367,7 +21340,7 @@ function M2({ standalone: o = !1 }) {
                   children: [
                     s.jsx("p", {
                       className: "text-xl lg:mt-5 text-stone-900",
-                      children: "Which color feels most like you today?",
+                      children: "Which colour feels most like you today?",
                     }),
                     s.jsx("p", {
                       className: "mt-4",
@@ -21505,7 +21478,7 @@ function M2({ standalone: o = !1 }) {
                 children: [
                   [
                     "See",
-                    "Each guest chose a color to represent who they were that day. Others at the table guessed what the choice meant. The guest could then tell the story in their own words.",
+                    "Each guest chose a colour to represent who they were that day. Others at the table guessed what the choice meant. The guest could then tell the story in their own words.",
                   ],
                   [
                     "Unlearn",
@@ -21730,7 +21703,7 @@ const U2 = [
     "art",
     "Art workshop · IB Diploma · 65 min · Up to 30",
     "Reading Art with the Artist",
-    "Students interpret color and symbols in five to eight paintings, then compare their readings with the artist’s intentions.",
+    "Students interpret colour and symbols in five to eight paintings, then compare their readings with the artist’s intentions.",
     "homekong.jpeg",
     "Koi and boats in Urmila’s Homekong series",
   ],
@@ -21746,7 +21719,7 @@ const U2 = [
     "community-experience",
     "Parents, alumni or teachers · 75 min",
     "Color-Coded Conversations",
-    "At a welcome evening or alumni gathering, guests use color and personal stories to find common ground beyond their roles at school.",
+    "At a welcome evening or alumni gathering, guests use colour and personal stories to find common ground beyond their roles at school.",
     "bazaar-portrait.jpg",
     "Urmila hosting Color-Coded Conversations",
   ],
@@ -22473,6 +22446,7 @@ function G2() {
         s.jsx(_t, { path: "/keynotes", component: R2 }),
         s.jsx(_t, { path: "/author", component: B2 }),
         s.jsx(_t, { path: "/community", component: C2 }),
+        s.jsx(_t, { path: "/privacy", component: privacyNotice }),
         s.jsx(_t, { path: "/404", component: lp }),
         s.jsx(_t, { component: lp }),
       ],

@@ -24,3 +24,25 @@ for(const f of ['Reply-To',...Object.values(valid)])assert.ok(sent[0].raw.includ
 env.SEB.send=async()=>{throw Error('simulated failure')};
 const log=console.error;console.error=()=>{};assert.equal(await call(valid),502);console.error=log;
 console.log('Worker handling passed with simulated MIME and delivery');
+
+const host = 'https://urmilamenon.com';
+const assets = {ASSETS:{fetch:async r=>new Response(new URL(r.url).pathname,{status:r.url.endsWith('/missing')?404:200})}};
+for(const [input,expected] of [
+ ['http://www.urmilamenon.com/about/?via=share','/?via=share#about'],
+ ['http://urmilamenon.com/keynotes?ref=1','/keynotes?ref=1'],
+ ['https://www.urmilamenon.com/speaker-reel','/speaker-reel'],
+ [host+'/contact','/#contact'],
+ [host+'/media/WhatsAppVideo2026-07-05at10.30.53AM_0db8b2de.mp4','/media/bookazine-launch.mp4']
+]){
+ const response=await app.fetch(new Request(input),assets);
+ assert.equal(response.status,308);
+ assert.equal(response.headers.get('Location'),host+expected);
+}
+for(const path of ['/privacy','/missing','/']){
+ const response=await app.fetch(new Request(host+path),assets);
+ assert.equal(response.status,path==='/missing'?404:200);
+ assert.equal(response.headers.get('X-Content-Type-Options'),'nosniff');
+ assert.ok(response.headers.has('Strict-Transport-Security'));
+ assert.equal(await response.text(),path);
+}
+console.log('Redirects, headers and status preservation passed');

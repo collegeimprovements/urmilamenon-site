@@ -126,3 +126,12 @@ header nav ul a{white-space:nowrap;font-size:clamp(14px,1.1vw,16px)!important}
 .marks33>div:nth-child(n+11) img{width:94%;max-width:205px}
 @media(max-width:760px){.marks33>div:nth-child(n+10){width:47%}.marks33>div:nth-child(n+11) img{width:95%;max-width:182px}}
 @media(max-width:420px){.marks33>div{width:47%!important}.marks33>div:nth-child(13){width:50%!important}}
+
+.info-page{padding-top:clamp(8rem,12vw,11rem);padding-bottom:6rem}
+.info-page article{max-width:720px;margin:auto;line-height:1.7;overflow-wrap:anywhere}
+.info-page h2{font-size:1.85rem;margin-top:2rem}
+.info-page p,.info-page article>div{margin-top:1.2rem}
+.info-page a:not(.btn-red){text-decoration:underline;text-underline-offset:4px;color:#991b1b}
+@media(max-width:767px),(pointer:coarse){
+ footer a{min-height:44px;min-width:44px;display:inline-flex;align-items:center}
+}

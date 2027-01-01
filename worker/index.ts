@@ -233,11 +233,49 @@ async function handleVideo(request: Request, env: Env, pathname: string): Promis
   return new Response(fixed.readable, { status: 206, headers });
 }
 
+const redirects = new Map([
+  ["/about", "/#about"],
+  ["/contact", "/#contact"],
+  ["/media/WhatsAppVideo2026-07-05at10.30.53AM_0db8b2de.mp4", "/media/bookazine-launch.mp4"],
+  ["/media/WhatsAppVideo2026-07-05at10.32.47AM_cd0f58d9.mp4", "/media/hong-kong-academy.mp4"],
+]);
+
+async function route(request: Request, env: Env, url: URL): Promise<Response> {
+  const production = ["urmilamenon.com", "www.urmilamenon.com"].includes(url.hostname);
+  const redirect = production && (url.protocol !== "https:" || url.host !== "urmilamenon.com");
+  const alias = redirects.get(url.pathname.replace(/\/$/, ""));
+  if (redirect || alias) {
+    const target = new URL(url);
+    if (production) {
+      target.protocol = "https:";
+      target.host = "urmilamenon.com";
+      target.port = "";
+    }
+    if (alias) {
+      const [path, anchor] = alias.split("#");
+      target.pathname = path;
+      target.hash = anchor || "";
+    }
+    return Response.redirect(target.href, 308);
+  }
+  if (url.pathname === "/api/contact") return handleContact(request, env);
+  if (url.pathname.startsWith("/media/") && url.pathname.endsWith(".mp4")) {
+    return handleVideo(request, env, url.pathname);
+  }
+  return env.ASSETS.fetch(request);
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const { pathname } = new URL(request.url);
-    if (pathname === "/api/contact") return handleContact(request, env);
-    if (pathname.startsWith("/media/") && pathname.endsWith(".mp4")) return handleVideo(request, env, pathname);
-    return env.ASSETS.fetch(request);
+    const url = new URL(request.url);
+    const response = await route(request, env, url);
+    const result = new Response(response.body, response);
+    if (url.protocol === "https:") result.headers.set("Strict-Transport-Security", "max-age=31536000");
+    result.headers.set("X-Content-Type-Options", "nosniff");
+    result.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    result.headers.set("X-Frame-Options", "SAMEORIGIN");
+    result.headers.set("Content-Security-Policy", "base-uri 'self'; object-src 'none'; frame-ancestors 'self'");
+    result.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    return result;
   },
 };
