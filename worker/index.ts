@@ -44,7 +44,8 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
   const organisation = str(body.organisation);
   const typeLabel = str(body.typeLabel) || str(body.type);
   const eventDate = str(body.eventDate);
-  const message = str(body.message);
+  const message = [str(body.message), ...(["size", "venue", "budget", "discovery"] as const)
+    .filter(k => str(body[k])).map(k => k + ": " + str(body[k]))].filter(Boolean).join("\n");
 
   // Honeypot: silently accept bots that fill a hidden field.
   if (str(body.company_website)) {
@@ -125,94 +126,118 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
 }
 
 /**
- * The site is a single-page app served from one index.html, so every route
- * inherits the home page's <title> and social card. WhatsApp, Instagram and
- * LinkedIn don't run JavaScript, which means a shared /community link would
- * preview as the generic site card.
+ * Static assets answer a Range request with 200 and the whole file, never 206.
+ * Safari needs byte ranges to play video, and every browser needs them to seek
+ * without downloading everything first. So the videos are routed through the
+ * Worker (`/media/*.mp4` in run_worker_first, wrangler.jsonc), which reads the
+ * file from the assets binding and returns only the bytes asked for.
  *
- * Fix: rewrite the head tags for /community on the way out. HTMLRewriter is a
- * streaming pass — no measurable latency, and the HTML is served from cache as
- * usual. /community must be listed in `run_worker_first` (wrangler.jsonc) for
- * the Worker to see the request at all.
+ * The assets binding doesn't say how long a file is, and a 206 has to. The
+ * build writes the length of every video to /video-sizes.json
+ * (client/approved/build.mjs), read here once per isolate. A video that isn't
+ * listed is served whole, as before.
  */
-const COMMUNITY_META = {
-  title: "Color Coded Community — Urmila Menon",
-  description:
-    "A community for women to become the author of their own life. Inspired by Color Coded by Urmila Menon. Launching August 2026 — join the waitlist.",
-  url: "https://urmilamenon.com/community",
-  image: "https://urmilamenon.com/media/color-coded-community_77bbbc61.jpg",
-  imageWidth: "1080",
-  imageHeight: "1350",
-  imageAlt: "Color Coded Community — launching August 2026, founded by Urmila Menon",
-};
+let videoSizes: Promise<Record<string, number>> | undefined;
 
-function withCommunityMeta(response: Response): Response {
-  return new HTMLRewriter()
-    .on("title", {
-      element(el) {
-        el.setInnerContent(COMMUNITY_META.title);
-      },
-    })
-    .on('link[rel="canonical"]', {
-      element(el) {
-        el.setAttribute("href", COMMUNITY_META.url);
-      },
-    })
-    .on("meta", {
-      element(el) {
-        const key = el.getAttribute("property") || el.getAttribute("name");
-        if (!key) return;
+function sizeOf(pathname: string, request: Request, env: Env): Promise<number | undefined> {
+  videoSizes ??= env.ASSETS.fetch(new Request(new URL("/video-sizes.json", request.url)))
+    .then(r => (r.ok ? (r.json() as Promise<Record<string, number>>) : {}))
+    .catch(() => ({}));
+  return videoSizes.then(sizes => sizes[pathname]);
+}
 
-        switch (key) {
-          case "description":
-          case "og:description":
-          case "twitter:description":
-            el.setAttribute("content", COMMUNITY_META.description);
-            break;
-          case "og:title":
-          case "twitter:title":
-            el.setAttribute("content", COMMUNITY_META.title);
-            break;
-          case "og:url":
-            el.setAttribute("content", COMMUNITY_META.url);
-            break;
-          case "og:image":
-          case "twitter:image":
-            el.setAttribute("content", COMMUNITY_META.image);
-            break;
-          case "og:image:width":
-            el.setAttribute("content", COMMUNITY_META.imageWidth);
-            break;
-          case "og:image:height":
-            el.setAttribute("content", COMMUNITY_META.imageHeight);
-            break;
-          case "og:image:alt":
-            el.setAttribute("content", COMMUNITY_META.imageAlt);
-            break;
-        }
-      },
-    })
-    .transform(response);
+function parseRange(header: string, size: number): { start: number; end: number } | "invalid" | null {
+  const m = /^bytes=(\d*)-(\d*)$/.exec(header.trim());
+  if (!m || (!m[1] && !m[2])) return null; // several ranges or another unit: send the whole file
+  if (!m[1]) {
+    const suffix = Number(m[2]);
+    return suffix > 0 ? { start: Math.max(size - suffix, 0), end: size - 1 } : "invalid";
+  }
+  const start = Number(m[1]);
+  const end = m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+  return start < size && start <= end ? { start, end } : "invalid";
+}
+
+// The binding hands the file over 4 KB at a time. Reading it in 1 MB pieces keeps
+// a seek to the end of a 23 MB reel to a couple of dozen reads instead of thousands.
+const PIECE = 1 << 20;
+
+/** The bytes from `start`, `length` long, without holding the file in memory. */
+function slice(body: ReadableStream<Uint8Array>, start: number, length: number): ReadableStream<Uint8Array> {
+  const reader = body.getReader({ mode: "byob" });
+  let skip = start;
+  let left = length;
+  let scratch = new ArrayBuffer(PIECE);
+  return new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      while (skip > 0) {
+        const want = Math.min(skip, PIECE);
+        const { done, value } = await reader.readAtLeast(want, new Uint8Array(scratch, 0, want));
+        if (!value || value.byteLength === 0) return controller.error(new Error("file shorter than expected"));
+        skip -= value.byteLength;
+        scratch = value.buffer as ArrayBuffer;
+        if (done && skip > 0) return controller.error(new Error("file shorter than expected"));
+      }
+      const want = Math.min(left, PIECE);
+      const { value } = await reader.readAtLeast(want, new Uint8Array(want));
+      if (!value || value.byteLength < want) return controller.error(new Error("file shorter than expected"));
+      left -= value.byteLength;
+      controller.enqueue(value);
+      if (left === 0) {
+        controller.close();
+        await reader.cancel();
+      }
+    },
+    cancel(reason) {
+      return reader.cancel(reason);
+    },
+  });
+}
+
+async function handleVideo(request: Request, env: Env, pathname: string): Promise<Response> {
+  const rangeHeader = request.headers.get("Range");
+  const size = request.method === "GET" && rangeHeader ? await sizeOf(pathname, request, env) : undefined;
+  if (!rangeHeader || !size) {
+    const response = await env.ASSETS.fetch(request);
+    const headers = new Headers(response.headers);
+    if (size !== undefined || !rangeHeader) headers.set("Accept-Ranges", "bytes");
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+  }
+
+  // Ask for the file itself: no Range, and no validators that could turn the answer into a 304.
+  const asset = await env.ASSETS.fetch(new Request(request.url));
+  const headers = new Headers(asset.headers);
+  headers.set("Accept-Ranges", "bytes");
+  const ifRange = request.headers.get("If-Range");
+  const range =
+    asset.status === 200 && asset.body && !asset.headers.get("Content-Encoding") && (!ifRange || ifRange === asset.headers.get("ETag"))
+      ? parseRange(rangeHeader, size)
+      : null;
+
+  if (range === null) {
+    return new Response(asset.body, { status: asset.status, statusText: asset.statusText, headers });
+  }
+  if (range === "invalid") {
+    await asset.body?.cancel();
+    headers.set("Content-Range", `bytes */${size}`);
+    return new Response(null, { status: 416, headers });
+  }
+
+  const length = range.end - range.start + 1;
+  headers.set("Content-Range", `bytes ${range.start}-${range.end}/${size}`);
+  headers.set("Content-Length", String(length));
+  // FixedLengthStream makes the runtime send Content-Length instead of chunking.
+  const fixed = new FixedLengthStream(length);
+  const bytes = length === size ? asset.body! : slice(asset.body!, range.start, length);
+  bytes.pipeTo(fixed.writable).catch(() => {});
+  return new Response(fixed.readable, { status: 206, headers });
 }
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const url = new URL(request.url);
-
-    if (url.pathname === "/api/contact") {
-      return handleContact(request, env);
-    }
-
-    if (url.pathname === "/community" || url.pathname === "/community/") {
-      const response = await env.ASSETS.fetch(request);
-      // Only rewrite the SPA shell — never a redirect or an error page.
-      if (!response.headers.get("content-type")?.includes("text/html")) {
-        return response;
-      }
-      return withCommunityMeta(response);
-    }
-
-    // Everything else is served by static assets (see run_worker_first in wrangler.jsonc).
+    const { pathname } = new URL(request.url);
+    if (pathname === "/api/contact") return handleContact(request, env);
+    if (pathname.startsWith("/media/") && pathname.endsWith(".mp4")) return handleVideo(request, env, pathname);
     return env.ASSETS.fetch(request);
   },
 };

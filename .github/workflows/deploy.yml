@@ -29,7 +29,14 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # The build renders every page in the runner's own Chrome (google-chrome is
+      # preinstalled). It only loads the site from localhost, with all outside
+      # requests blocked, so it runs without Chrome's sandbox here.
       - run: npm run build
+        env:
+          SANDBOXED_BUILD: "1"
+      - run: npm run check
+      - run: node tests/worker.mjs
 
       - name: Name this deployment
         run: |
