@@ -16495,7 +16495,7 @@ function Ps({ initialType: o = "" }) {
       type: o,
       eventDate: "",
       message: "",
-      company_website: "",
+      enquiry_check: "",
     });
   L.useEffect(() => {
     const D = (I) => {
@@ -16507,51 +16507,45 @@ function Ps({ initialType: o = "" }) {
       () => window.removeEventListener("select-engagement", D)
     );
   }, []);
-  const [b, w] = L.useState(!1),
+  const [notice,setNotice] = L.useState(null);
+  const [b, w] = L.useState(false),
     E = (D) => {
+      setNotice(null);
       y((I) => ({ ...I, [D.target.name]: D.target.value }));
     },
     N = async (D) => {
-      (D.preventDefault(), w(!0));
-      const I = Vu.find((V) => V.value === h.type)?.label || h.type;
+      D.preventDefault();
+      if (b) return;
+      w(true);
+      setNotice(null);
+      const fields = Object.fromEntries(new FormData(D.currentTarget));
+      const typeLabel = Vu.find(v=>v.value===fields.type)?.label || fields.type;
+      const fallback = "We couldn’t confirm your enquiry. Please email hello@urmilamenon.com directly.";
       try {
-        const V = await fetch("/api/contact", {
+        const response = await fetch("/api/contact", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...h, typeLabel: I }),
+          body: JSON.stringify({ ...fields, typeLabel }),
         });
-        if (!V.ok) {
-          const X = await V.json().catch(() => ({}));
-          throw new Error((X && X.error) || `Request failed (${V.status})`);
+        const result = await response.json();
+        if (!response.ok || result?.ok !== true) {
+          setNotice({error:true,text:result?.error || fallback});
+          return;
         }
-        (window.gtag?.("event", "generate_lead", {
-          engagement_type: h.type,
-          discovery_source: h.discovery || "unspecified",
-          page_path: window.location.pathname,
-        }),
-          Zg.success(
-            "Thank you — your enquiry has been sent. Urmila will be in touch within 48 hours.",
-          ),
-          y({
-            discovery: "",
-            venue: "",
-            size: "",
-            budget: "",
-            name: "",
-            organisation: "",
-            email: "",
-            type: o,
-            eventDate: "",
-            message: "",
-            company_website: "",
-          }));
+        setNotice({text:"Thank you — your enquiry has been sent. Urmila will be in touch within 48 hours."});
+        y({discovery:"",venue:"",size:"",budget:"",name:"",organisation:"",
+           email:"",type:o,eventDate:"",message:"",enquiry_check:""});
       } catch {
-        Zg.error(
-          "Sorry, something went wrong sending your enquiry. Please email hello@urmilamenon.com directly.",
-        );
+        setNotice({error:true,text:fallback});
+        return;
       } finally {
-        w(!1);
+        w(false);
       }
+      window.gtag?.("event","generate_lead",{
+        engagement_type: fields.type,
+        discovery_source: fields.discovery || "unspecified",
+        page_path: window.location.pathname,
+      });
     },
     _ = {
       fontFamily: "'Inter', sans-serif",
@@ -16643,8 +16637,9 @@ function Ps({ initialType: o = "" }) {
                 children: [
                   s.jsx("input", {
                     type: "text",
-                    name: "company_website",
-                    value: h.company_website,
+                    hidden: true,
+                    name: "enquiry_check",
+                    value: h.enquiry_check,
                     onChange: E,
                     tabIndex: -1,
                     autoComplete: "off",
@@ -16874,6 +16869,11 @@ function Ps({ initialType: o = "" }) {
                     "Urmila uses your details to respond to your enquiry. Name, email and engagement type are required. Other fields are optional. ",
                     s.jsx("a",{className:kt,href:"/privacy",target:"_blank",rel:"noopener",children:"Privacy notice (opens in a new tab)"})
                   ]}),
+                  notice && s.jsx("p", {
+                    role: notice.error ? "alert" : "status",
+                    className: "font-semibold",
+                    children: notice.text,
+                  }),
                   s.jsxs("div", {
                     className: "flex items-center gap-6 pt-2",
                     children: [
@@ -17295,24 +17295,13 @@ function er({ src: o, poster: u, label: c, wide: f = !1, hero: h = !1 }) {
 }
 const hx = "MQYLZtwzrN4",
   gx = "/media/keynote-2027.mp4";
-let openingReel=false;
 function Wu() {
-  const [started,start]=L.useState(openingReel);
+  const [started,start]=L.useState(false);
   function watchNow(event) {
     if(event.currentTarget.tagName==="A" && (event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0))return;
     event.preventDefault();
-    const route="/speaker-reel";
-    // Mount and play during the same user gesture, including on mobile.
-    openingReel=true;
-    try {
-      Bb.flushSync(()=>{
-        if(location.pathname===route)start(true);
-        else {
-          history.pushState(null,"",route);
-          window.scrollTo({top:0,behavior:"instant"});
-        }
-      });
-    } finally {openingReel=false}
+    // Replace only this cover, preserving the current page and the tap gesture.
+    Bb.flushSync(()=>start(true));
     playSpeakerReel(document.querySelector('video[data-native-player="reel"]'));
   }
   return s.jsxs("section", {
@@ -18344,32 +18333,6 @@ So the next time you feel like that light pink star amongst dark pink stars, don
             ],
           }),
           s.jsx("a", { className: "btn-red", href: "#contact", children: Np }),
-          s.jsx("h2", {
-            className: "text-4xl mt-12 mb-5",
-            children: "Signature keynotes",
-          }),
-          s.jsx("div", {
-            className: "grid md:grid-cols-3 gap-6",
-            children: ar
-              .slice(0, 3)
-              .map((u) =>
-                s.jsxs(
-                  "a",
-                  {
-                    className: li,
-                    href: Wa[u.key],
-                    children: [
-                      s.jsxs("h3", {
-                        className: "text-2xl mb-3",
-                        children: [u.title, " →"],
-                      }),
-                      u.lead,
-                    ],
-                  },
-                  u.key,
-                ),
-              ),
-          }),
         ],
       }),
       s.jsx(rl, { featured: !0 }),

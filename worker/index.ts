@@ -47,9 +47,9 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
   const message = [str(body.message), ...(["size", "venue", "budget", "discovery"] as const)
     .filter(k => str(body[k])).map(k => k + ": " + str(body[k]))].filter(Boolean).join("\n");
 
-  // Honeypot: silently accept bots that fill a hidden field.
-  if (str(body.company_website)) {
-    return json({ ok: true });
+  // Reject filled traps from current and cached forms without reporting a send.
+  if (str(body.enquiry_check) || str(body.company_website)) {
+    return json({error: "Your enquiry wasn’t sent. Please refresh, fill in the form manually or email hello@urmilamenon.com."}, 400);
   }
 
   if (!name || !email || !typeLabel) {

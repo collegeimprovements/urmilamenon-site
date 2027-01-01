@@ -16,7 +16,8 @@ const valid={name:'Local test',email:'test@example.org',type:'keynote',size:'145
 assert.equal(await call(undefined,'GET'),405);
 assert.equal(await call({}),400);
 assert.equal(await call({...valid,email:'bad'}),400);
-assert.equal(await call({...valid,company_website:'spam'}),200);
+assert.equal(await call({...valid,company_website:'spam'}),400);
+assert.equal(await call({...valid,enquiry_check:'autofilled'}),400);
 assert.equal(sent.length,0);
 assert.equal(await call(valid),200);
 assert.equal(sent.length,1);
