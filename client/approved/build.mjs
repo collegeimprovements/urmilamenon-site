@@ -2,7 +2,7 @@ import {serve} from './serve.mjs';
 import {browser} from './chrome.mjs';
 import {pages} from './catalog.mjs';
 import {resolve,dirname} from 'node:path';
-import {readFileSync,writeFileSync,mkdirSync,cpSync,existsSync,rmSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,cpSync,existsSync,rmSync,readdirSync,statSync} from 'node:fs';
 import {once} from 'node:events';
 const src=resolve('client/approved'),out=resolve('dist'),origin='https://urmilamenon.com';
 const tags=readFileSync(src+'/tags.html','utf8');
@@ -27,6 +27,8 @@ ${reel?'<meta property="og:image:width" content="1200"><meta property="og:image:
 rmSync(out,{force:true,recursive:true});cpSync(src+'/public',out,{recursive:true});
 for(const f of ['favicon.ico','favicon-32.png','favicon-192.png','apple-touch-icon.png'])if(existsSync('client/public/'+f))cpSync('client/public/'+f,out+'/'+f);
 for(const f of ['site.js','site.css'])cpSync(src+'/'+f,out+'/'+f);
+// The Worker needs each video's length to serve byte ranges (handleVideo in worker/index.ts).
+write('/video-sizes.json',JSON.stringify(Object.fromEntries(readdirSync(out+'/media').filter(f=>f.endsWith('.mp4')).map(f=>['/media/'+f,statSync(out+'/media/'+f).size]))));
 const server=serve(out,true).listen(0,'127.0.0.1');await once(server,'listening');
 const base='http://127.0.0.1:'+server.address().port;
 let chrome;

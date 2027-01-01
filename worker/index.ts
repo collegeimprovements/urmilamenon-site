@@ -125,9 +125,119 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
   return json({ ok: true });
 }
 
+/**
+ * Static assets answer a Range request with 200 and the whole file, never 206.
+ * Safari needs byte ranges to play video, and every browser needs them to seek
+ * without downloading everything first. So the videos are routed through the
+ * Worker (`/media/*.mp4` in run_worker_first, wrangler.jsonc), which reads the
+ * file from the assets binding and returns only the bytes asked for.
+ *
+ * The assets binding doesn't say how long a file is, and a 206 has to. The
+ * build writes the length of every video to /video-sizes.json
+ * (client/approved/build.mjs), read here once per isolate. A video that isn't
+ * listed is served whole, as before.
+ */
+let videoSizes: Promise<Record<string, number>> | undefined;
+
+function sizeOf(pathname: string, request: Request, env: Env): Promise<number | undefined> {
+  videoSizes ??= env.ASSETS.fetch(new Request(new URL("/video-sizes.json", request.url)))
+    .then(r => (r.ok ? (r.json() as Promise<Record<string, number>>) : {}))
+    .catch(() => ({}));
+  return videoSizes.then(sizes => sizes[pathname]);
+}
+
+function parseRange(header: string, size: number): { start: number; end: number } | "invalid" | null {
+  const m = /^bytes=(\d*)-(\d*)$/.exec(header.trim());
+  if (!m || (!m[1] && !m[2])) return null; // several ranges or another unit: send the whole file
+  if (!m[1]) {
+    const suffix = Number(m[2]);
+    return suffix > 0 ? { start: Math.max(size - suffix, 0), end: size - 1 } : "invalid";
+  }
+  const start = Number(m[1]);
+  const end = m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+  return start < size && start <= end ? { start, end } : "invalid";
+}
+
+// The binding hands the file over 4 KB at a time. Reading it in 1 MB pieces keeps
+// a seek to the end of a 23 MB reel to a couple of dozen reads instead of thousands.
+const PIECE = 1 << 20;
+
+/** The bytes from `start`, `length` long, without holding the file in memory. */
+function slice(body: ReadableStream<Uint8Array>, start: number, length: number): ReadableStream<Uint8Array> {
+  const reader = body.getReader({ mode: "byob" });
+  let skip = start;
+  let left = length;
+  let scratch = new ArrayBuffer(PIECE);
+  return new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      while (skip > 0) {
+        const want = Math.min(skip, PIECE);
+        const { done, value } = await reader.readAtLeast(want, new Uint8Array(scratch, 0, want));
+        if (!value || value.byteLength === 0) return controller.error(new Error("file shorter than expected"));
+        skip -= value.byteLength;
+        scratch = value.buffer as ArrayBuffer;
+        if (done && skip > 0) return controller.error(new Error("file shorter than expected"));
+      }
+      const want = Math.min(left, PIECE);
+      const { value } = await reader.readAtLeast(want, new Uint8Array(want));
+      if (!value || value.byteLength < want) return controller.error(new Error("file shorter than expected"));
+      left -= value.byteLength;
+      controller.enqueue(value);
+      if (left === 0) {
+        controller.close();
+        await reader.cancel();
+      }
+    },
+    cancel(reason) {
+      return reader.cancel(reason);
+    },
+  });
+}
+
+async function handleVideo(request: Request, env: Env, pathname: string): Promise<Response> {
+  const rangeHeader = request.headers.get("Range");
+  const size = request.method === "GET" && rangeHeader ? await sizeOf(pathname, request, env) : undefined;
+  if (!rangeHeader || !size) {
+    const response = await env.ASSETS.fetch(request);
+    const headers = new Headers(response.headers);
+    if (size !== undefined || !rangeHeader) headers.set("Accept-Ranges", "bytes");
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+  }
+
+  // Ask for the file itself: no Range, and no validators that could turn the answer into a 304.
+  const asset = await env.ASSETS.fetch(new Request(request.url));
+  const headers = new Headers(asset.headers);
+  headers.set("Accept-Ranges", "bytes");
+  const ifRange = request.headers.get("If-Range");
+  const range =
+    asset.status === 200 && asset.body && !asset.headers.get("Content-Encoding") && (!ifRange || ifRange === asset.headers.get("ETag"))
+      ? parseRange(rangeHeader, size)
+      : null;
+
+  if (range === null) {
+    return new Response(asset.body, { status: asset.status, statusText: asset.statusText, headers });
+  }
+  if (range === "invalid") {
+    await asset.body?.cancel();
+    headers.set("Content-Range", `bytes */${size}`);
+    return new Response(null, { status: 416, headers });
+  }
+
+  const length = range.end - range.start + 1;
+  headers.set("Content-Range", `bytes ${range.start}-${range.end}/${size}`);
+  headers.set("Content-Length", String(length));
+  // FixedLengthStream makes the runtime send Content-Length instead of chunking.
+  const fixed = new FixedLengthStream(length);
+  const bytes = length === size ? asset.body! : slice(asset.body!, range.start, length);
+  bytes.pipeTo(fixed.writable).catch(() => {});
+  return new Response(fixed.readable, { status: 206, headers });
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    if (new URL(request.url).pathname === "/api/contact") return handleContact(request, env);
+    const { pathname } = new URL(request.url);
+    if (pathname === "/api/contact") return handleContact(request, env);
+    if (pathname.startsWith("/media/") && pathname.endsWith(".mp4")) return handleVideo(request, env, pathname);
     return env.ASSETS.fetch(request);
   },
 };

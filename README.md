@@ -104,6 +104,10 @@ Two things to keep in step with `site.js`:
 The sitemap is generated from the pages the build finds, so a new engagement or article gets its
 own page and sitemap entry without further work. Merge to `main` to publish.
 
+Videos (`/media/*.mp4`) are served through the Worker, because Cloudflare static assets ignore
+`Range` requests and Safari won't play or seek a video without them. The build lists each video's
+size in `dist/video-sizes.json` for this. New videos are picked up automatically.
+
 > Note: Cloudflare static assets have a **25 MiB per-file limit**. Keep videos under that
 > (the Green Women reel was compressed to ~15 MB / 720p for this reason).
 
