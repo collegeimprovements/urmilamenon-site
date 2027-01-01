@@ -234,6 +234,7 @@ async function handleVideo(request: Request, env: Env, pathname: string): Promis
 }
 
 const redirects = new Map([
+  ["/keynotes/human-agency-in-the-age-of-ai", "/keynotes/the-misfit-advantage"],
   ["/about", "/#about"],
   ["/contact", "/#contact"],
   ["/media/WhatsAppVideo2026-07-05at10.30.53AM_0db8b2de.mp4", "/media/bookazine-launch.mp4"],
