@@ -10,7 +10,17 @@ const esc=str=>str.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('
 const write=(f,v)=>{mkdirSync(dirname(out+f),{recursive:true});writeFileSync(out+f,v)};
 function render(path,[title,desc],html){
  const url=origin+path,reel=path==='/speaker-reel',article=path.startsWith('/insights/');
- const pic=reel?'/media/speaker-reel-share.jpg':path==='/community'?'/media/color-coded-community_77bbbc61.jpg':'/media/author_photo.jpg';
+ const group=path.split('/')[1];
+ const card=({
+   '/':'speaking','/media':'media','/author':'book','/community':'community','/schools':'schools',
+   '/color-coded-conversations':'community','/engagements/bookazine':'book','/engagements/hong-kong-literary-festival':'book',
+   '/engagements/harpers-bazaar':'community','/engagements/community-conversations':'community','/engagements/walk-and-talk':'community',
+   '/engagements/hong-kong-academy':'schools','/engagements/stamford':'schools','/engagements/cuhk':'schools',
+   '/engagements/tedxhkust':'speaking','/engagements/offbeat-sparks':'speaking','/engagements/green-woman-festival':'stage',
+   '/engagements/women-of-hong-kong':'community','/engagements/symbiosis-ssodl':'speaking','/engagements/egn-peer-network':'speaking','/engagements/vodafone-min':'speaking'
+ })[path]||({keynotes:'stage',insights:'insights',engagements:'engagements'})[group]||'speaking';
+ const pic=reel?'/media/speaker-reel-share.jpg':'/share/'+card+'.jpg';
+ const alt=reel?'Urmila Menon · Keynote Speaker Reel':({speaking:'Urmila Menon at Offbeat Sparks',media:'Urmila Menon in the RTHK studio',book:'Urmila at the Color Coded book launch',community:'Guests in conversation with Urmila at The Hari',schools:'Urmila speaking at Hong Kong Academy',stage:'Urmila addressing a live audience',insights:'Urmila laughing with audience members',engagements:'The audience at Offbeat Sparks'})[card];
  const image=origin+pic;
  const person={'@type':'Person','@id':origin+'/#urmila',name:'Urmila Menon',url:origin+'/',jobTitle:'Keynote speaker and author'};
  const data={'@context':'https://schema.org','@type':article?'Article':'WebPage',name:title,url,description:desc,author:person};
@@ -18,8 +28,8 @@ function render(path,[title,desc],html){
  if(reel)data.mainEntity={'@type':'VideoObject',name:title,description:desc,thumbnailUrl:image,contentUrl:origin+'/media/keynote-2027.mp4',duration:'PT4M12S',inLanguage:'en'};
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="${article?'article':'website'}"><meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta property="og:image:alt" content="${reel?'Urmila Menon · Keynote Speaker Reel':'Urmila Menon'}">
-${reel?'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">':''}
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="${article?'article':'website'}"><meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta property="og:image:alt" content="${alt}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${image}">
 <script type="application/ld+json">${JSON.stringify(data).replaceAll('<','\\u003c')}</script>
 <link rel="stylesheet" href="/site.css">${tags}<noscript><style>.reveal{opacity:1;transform:none}</style></noscript></head><body><div id="root">${html}</div><script type="module" src="/site.js"></script></body></html>`
@@ -41,6 +51,7 @@ try{
  }
  write('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.keys(routes).map(path=>'<url><loc>'+origin+path+'</loc></url>').join('\n')+'\n</urlset>');
  write('/robots.txt','User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nSitemap: '+origin+'/sitemap.xml\n');
- write('/404.html','<!doctype html><meta name="robots" content="noindex"><title>Page not found</title><a href="/">Urmila Menon</a>');
+ const missing=await chrome.capture(base+'/404');
+ write('/404.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | Urmila Menon</title><link rel="stylesheet" href="/site.css">${tags}</head><body><div id="root">${missing.html}</div><script type="module" src="/site.js"></script></body></html>`);
  console.log('Built',Object.keys(routes).length,'pages');
 }finally{chrome?.close();server.closeAllConnections();server.close()}
