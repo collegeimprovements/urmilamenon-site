@@ -13,10 +13,10 @@ const LINKEDIN_URL =
 import { scrollToSection } from "@/lib/scroll";
 
 const footerLinks = [
-  { href: "/author", label: "Author & Book" },
+  { href: "#book", label: "Color Coded" },
   { href: COMMUNITY_PATH, label: "Community" },
-  { href: "/keynotes", label: "Keynotes" },
-  { href: "/schools", label: "Schools" },
+  { href: "#speaking", label: "Speaking" },
+  { href: "#programs", label: "Programs" },
   { href: "#media", label: "Media" },
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
@@ -26,16 +26,16 @@ const footerLinks = [
 const toHref = (href: string) => (href.startsWith("#") ? `/${href}` : href);
 
 export default function Footer() {
-  const [location] = useLocation();
+  const [location, navigate] = useLocation();
 
   // Same two link kinds as the header: home-page anchors and standalone routes.
   const handleNavClick = (href: string) => {
     if (!href.startsWith("#")) {
-      if (location !== href) window.location.assign(href);
+      if (location !== href) navigate(href);
       return;
     }
     if (location !== "/") {
-      window.location.assign(`/${href}`);
+      navigate(`/${href}`);
       return;
     }
     scrollToSection(href);
@@ -71,7 +71,7 @@ export default function Footer() {
                 marginBottom: "1.25rem",
               }}
             >
-              Keynote speaker · Author · Founder, Menon Advisory
+              TEDx Speaker · Author · Educator · Artist
             </div>
             <p
               style={{
@@ -82,7 +82,7 @@ export default function Footer() {
                 maxWidth: "240px",
               }}
             >
-              Hong Kong · Keynotes and private experiences
+              Helping organisations build trust, strengthen collaboration and communicate more effectively.
             </p>
             <div className="flex gap-3 mt-6">
               {/* LinkedIn */}
@@ -278,7 +278,7 @@ export default function Footer() {
           {/* Real destinations only — these were href="#" placeholders that went nowhere. */}
           <div className="flex gap-5">
             {[
-              { label: "Private Experiences", href: "/color-coded-conversations", external: true },
+              { label: "Press Kit", href: "/media/UrmilaMenonCorporateSpeakerPage_255f7cd8.pdf", external: true },
               { label: "Join the Community", href: COMMUNITY_PATH, external: false },
             ].map((item) => (
               <a

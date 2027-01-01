@@ -1,6 +1,6 @@
 /**
  * SpeakingSection — Urmila Menon
- * Two signature keynotes
+ * Four verified signature keynotes
  * TEDx arm-raised photo as the main stage image
  * White background, crimson red accents, charcoal text
  */
@@ -11,33 +11,61 @@ import { scrollToSection } from "@/lib/scroll";
 const keynotes = [
   {
     number: "01",
-    title: "The Misfit Advantage",
-    theme: "Reclaiming Human Agency in the Age of AI",
-    description: "When an AI-generated recommendation sounds convincing, who questions it? Urmila draws on her TEDx talk and her journey through technology, education and art to explore the value of a dissenting voice.",
+    title: "Leadership Communication in the Age of AI",
+    theme: "Communication & Social Capital",
+    description:
+      "In a world where attention is fragmented and AI is reshaping every workplace, the leaders who thrive are those who can build genuine human connection. Urmila explores how storytelling strengthens trust, builds influence, and develops the human skills that technology cannot replace.",
     outcomes: [
-      "Unlearn the assumption that agreement signals good judgement",
-      "Unravel the story that makes you hold back a different view",
-      "Rebuild a recommendation you can explain and stand behind",
+      "A shared language for communication across teams",
+      "Practical storytelling tools to build trust and influence",
+      "Frameworks for leading authentically in an AI-driven workplace",
     ],
-    audience: "Conferences, leadership summits and talent programmes",
+    audience: "Corporate, Leadership Teams, Conferences",
   },
   {
     number: "02",
-    title: "Leadership Communication in the Age of AI",
-    theme: "Clarity, trust and influence across generations",
-    description: "AI can draft a change announcement. Your people still want to know why you made the decision and what it means for them. Urmila shows leaders how to tell that story across cultures and generations.",
+    title: "Leading Across Generations",
+    theme: "Intergenerational Leadership",
+    description:
+      "Generational difference is one of the most underutilised assets in any organisation. Urmila helps leaders understand the shifts happening across age groups, build cross-generational perspective, and create workplaces where every generation can contribute their best.",
     outcomes: [
-      "Explain the reasoning behind a difficult decision",
-      "Choose a story that makes the stakes clear to different audiences",
-      "Invite questions from the people least likely to speak first",
+      "Greater understanding of generational communication styles",
+      "Strategies for building cross-generational trust and collaboration",
+      "A culture where every generation feels seen and heard",
     ],
-    audience: "Senior leaders, managers and cross-cultural teams",
+    audience: "HR, L&D, Executive Teams, Leadership Forums",
+  },
+  {
+    number: "03",
+    title: "Belonging at Work — The Misfit Advantage",
+    theme: "Identity, Belonging & Inclusion",
+    description:
+      "Urmila's signature TEDx talk, expanded for corporate audiences. Drawing on her own story and the research behind Color Coded, she explores how embracing difference — rather than erasing it — creates psychological safety, unlocks innovation, and helps people contribute authentically.",
+    outcomes: [
+      "Greater psychological safety and belonging across teams",
+      "Stronger engagement and retention",
+      "A culture where difference becomes an advantage",
+    ],
+    audience: "Organisations, Women's Leadership Events, Schools, Universities",
+  },
+  {
+    number: "04",
+    title: "Color Coded Conversations",
+    theme: "Identity, Culture & Story",
+    description:
+      "Exploring identity, culture, and the stories that shape how we see ourselves and others. Drawing from her #1 Amazon bestselling memoir, Urmila leads audiences through a deeply personal and universal conversation about belonging, narrative, and the power of reclaiming your own story.",
+    outcomes: [
+      "A richer understanding of how identity shapes communication",
+      "Tools to examine and reframe personal and cultural narratives",
+      "Deeper empathy and connection across difference",
+    ],
+    audience: "Literary Festivals, Schools, Universities, DEI & Culture Events",
   },
 ];
 
 const engagements: { event: string; detail?: string; topic: string }[] = [
   { event: "TEDx HKUST", topic: "The Misfit Advantage" },
-  { event: "Vodafone UK · MIN", topic: "Session on Intersectionality and Belonging" },
+  { event: "Vodafone", topic: "Session on Intersectionality and Belonging" },
   {
     event: "EGN Leadership Network",
     // Singapore, Malaysia and Indonesia chapters — kept on the event line so the
@@ -93,12 +121,12 @@ export default function SpeakingSection() {
                 fontWeight: 400,
               }}
             >
-              Choose a keynote for your conference or pair it with a facilitated session for your leadership team. Based in Hong Kong, Urmila speaks internationally.
+              Urmila delivers keynotes, workshops, and conversations that help organisations, universities and future leaders use storytelling to create belonging, communicate with impact, and lead authentically. Available for conferences, leadership events, and corporate gatherings worldwide.
             </p>
           </div>
         </div>
 
-        {/* Keynote cards — paired topics */}
+        {/* Keynote cards — 2×2 grid */}
         <div
           ref={cardsRef as any}
           className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-20"

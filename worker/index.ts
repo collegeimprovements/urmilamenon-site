@@ -138,52 +138,24 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
 const COMMUNITY_META = {
   title: "Color Coded Community — Urmila Menon",
   description:
-    "A community for women to become the author of their own life. Inspired by Color Coded by Urmila Menon. Join the waitlist for future gatherings.",
+    "A community for women to become the author of their own life. Inspired by Color Coded by Urmila Menon. Launching August 2026 — join the waitlist.",
   url: "https://urmilamenon.com/community",
-  image: "https://urmilamenon.com/og-card.jpg",
-  imageWidth: "800",
-  imageHeight: "418",
-  imageAlt: "Urmila Menon, founder of Color Coded Community",
+  image: "https://urmilamenon.com/media/color-coded-community_77bbbc61.jpg",
+  imageWidth: "1080",
+  imageHeight: "1350",
+  imageAlt: "Color Coded Community — launching August 2026, founded by Urmila Menon",
 };
 
-const PRIVATE_META = {
-  ...COMMUNITY_META,
-  title: "Color-Coded Conversations | Private Events in Hong Kong",
-  url: "https://urmilamenon.com/color-coded-conversations",
-  description: "Host an invitation-only storytelling experience with Urmila Menon for private clients or leadership teams. Explore the sold-out Harper’s BAZAAR collaboration at The Hari.",
-  imageAlt: "Urmila Menon, host of Color-Coded Conversations",
-};
-
-const pages = new Map<string, typeof COMMUNITY_META>([
-  ["/community", COMMUNITY_META],
-  ["/color-coded-conversations", {
-    ...PRIVATE_META, image: "https://urmilamenon.com/media/harpers-bazaar-the-hari.jpeg",
-    imageWidth: "1400", imageHeight: "933", imageAlt: "Color-Coded Conversations at The Hari",
-  }],
-  ["/keynotes", {
-    ...COMMUNITY_META, url: "https://urmilamenon.com/keynotes",
-    title: "Leadership & AI Keynote Speaker Hong Kong | Urmila Menon", description: "Explore The Misfit Advantage and Leadership Communication in the Age of AI for conferences, executive teams and leadership programmes with Urmila Menon.", imageAlt: "Urmila Menon, speaker and author",
-  }],
-  ["/schools", {
-    ...COMMUNITY_META, url: "https://urmilamenon.com/schools",
-    title: "School Keynotes & Author Visits Hong Kong | Urmila Menon", description: "Compare student keynotes, Literacy Week visits, IB English and art workshops by age and duration with Hong Kong registered teacher and author Urmila Menon.", imageAlt: "Urmila Menon, speaker and author",
-  }],
-  ["/author", {
-    ...COMMUNITY_META, url: "https://urmilamenon.com/author",
-    title: "Color Coded by Urmila Menon | Author Talks & Festivals", description: "Explore Color Coded, invite author Urmila Menon to a literary festival or book an interactive session combining art, writing and storytelling.", imageAlt: "Urmila Menon, speaker and author",
-  }],
-]);
-
-function withPageMeta(response: Response, meta: typeof COMMUNITY_META): Response {
+function withCommunityMeta(response: Response): Response {
   return new HTMLRewriter()
     .on("title", {
       element(el) {
-        el.setInnerContent(meta.title);
+        el.setInnerContent(COMMUNITY_META.title);
       },
     })
     .on('link[rel="canonical"]', {
       element(el) {
-        el.setAttribute("href", meta.url);
+        el.setAttribute("href", COMMUNITY_META.url);
       },
     })
     .on("meta", {
@@ -195,27 +167,27 @@ function withPageMeta(response: Response, meta: typeof COMMUNITY_META): Response
           case "description":
           case "og:description":
           case "twitter:description":
-            el.setAttribute("content", meta.description);
+            el.setAttribute("content", COMMUNITY_META.description);
             break;
           case "og:title":
           case "twitter:title":
-            el.setAttribute("content", meta.title);
+            el.setAttribute("content", COMMUNITY_META.title);
             break;
           case "og:url":
-            el.setAttribute("content", meta.url);
+            el.setAttribute("content", COMMUNITY_META.url);
             break;
           case "og:image":
           case "twitter:image":
-            el.setAttribute("content", meta.image);
+            el.setAttribute("content", COMMUNITY_META.image);
             break;
           case "og:image:width":
-            el.setAttribute("content", meta.imageWidth);
+            el.setAttribute("content", COMMUNITY_META.imageWidth);
             break;
           case "og:image:height":
-            el.setAttribute("content", meta.imageHeight);
+            el.setAttribute("content", COMMUNITY_META.imageHeight);
             break;
           case "og:image:alt":
-            el.setAttribute("content", meta.imageAlt);
+            el.setAttribute("content", COMMUNITY_META.imageAlt);
             break;
         }
       },
@@ -231,15 +203,13 @@ export default {
       return handleContact(request, env);
     }
 
-    const path = url.pathname.replace(/\/$/, "");
-    const meta = pages.get(path);
-    if (meta) {
+    if (url.pathname === "/community" || url.pathname === "/community/") {
       const response = await env.ASSETS.fetch(request);
       // Only rewrite the SPA shell — never a redirect or an error page.
       if (!response.headers.get("content-type")?.includes("text/html")) {
         return response;
       }
-      return withPageMeta(response, meta);
+      return withCommunityMeta(response);
     }
 
     // Everything else is served by static assets (see run_worker_first in wrangler.jsonc).
