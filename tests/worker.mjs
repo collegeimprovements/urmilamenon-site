@@ -29,6 +29,7 @@ console.log('Worker handling passed with simulated MIME and delivery');
 const host = 'https://urmilamenon.com';
 const assets = {ASSETS:{fetch:async r=>new Response(new URL(r.url).pathname,{status:r.url.endsWith('/missing')?404:200})}};
 for(const [input,expected] of [
+ [host+'/keynotes/human-agency-in-the-age-of-ai/?ref=share','/keynotes/the-misfit-advantage?ref=share'],
  ['http://www.urmilamenon.com/about/?via=share','/?via=share#about'],
  ['http://urmilamenon.com/keynotes?ref=1','/keynotes?ref=1'],
  ['https://www.urmilamenon.com/speaker-reel','/speaker-reel'],
