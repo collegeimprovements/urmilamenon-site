@@ -1,0 +1,26 @@
+import {stripTypeScriptTypes} from 'node:module';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const source=readFileSync('worker/index.ts','utf8').replace(/^import .*$/gm,'');
+const doubles=`
+class EmailMessage{constructor(from,to,raw){Object.assign(this,{from,to,raw})}}
+function createMimeMessage(){
+ const data=[];
+ return Object.fromEntries([...['setSender','setRecipient','setHeader','setSubject','addMessage'].map(k=>[k,(...args)=>data.push(args)]),['asRaw',()=>JSON.stringify(data)]])
+}`;
+const app=(await import('data:text/javascript;base64,'+Buffer.from(doubles+stripTypeScriptTypes(source)).toString('base64'))).default;
+const sent=[];
+const env={SEB:{send:async m=>sent.push(m)}};
+const call=async (obj,method='POST')=>(await app.fetch(new Request('https://urmilamenon.com/api/contact',{method,body:JSON.stringify(obj)}),env)).status;
+const valid={name:'Local test',email:'test@example.org',type:'keynote',size:'145',venue:'London',budget:'testbudget',discovery:'referral'};
+assert.equal(await call(undefined,'GET'),405);
+assert.equal(await call({}),400);
+assert.equal(await call({...valid,email:'bad'}),400);
+assert.equal(await call({...valid,company_website:'spam'}),200);
+assert.equal(sent.length,0);
+assert.equal(await call(valid),200);
+assert.equal(sent.length,1);
+for(const f of ['Reply-To',...Object.values(valid)])assert.ok(sent[0].raw.includes(f));
+env.SEB.send=async()=>{throw Error('simulated failure')};
+const log=console.error;console.error=()=>{};assert.equal(await call(valid),502);console.error=log;
+console.log('Worker handling passed with simulated MIME and delivery');

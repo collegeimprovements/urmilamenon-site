@@ -1,0 +1,33 @@
+name: Check pull request
+
+# Builds the site the same way the deploy does, so a pull request that would
+# fail to deploy is caught before it is merged. Nothing is published.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          SANDBOXED_BUILD: "1"
+      - run: npm run check
+      - run: node tests/worker.mjs
+      - name: Audit the built pages
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet lxml
+          "$RUNNER_TEMP/venv/bin/python" tests/audit.py
+      - run: npx --no-install wrangler deploy --dry-run

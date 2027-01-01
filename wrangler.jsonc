@@ -15,11 +15,9 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
-    // /community goes through the Worker so its social-card meta tags can be
-    // rewritten (see worker/index.ts) — WhatsApp and Instagram don't run JS.
-    // Everything else is served straight from the asset layer, no Worker hop.
-    "run_worker_first": ["/api/*", "/community", "/community/"]
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   },
   "send_email": [
     {
@@ -31,3 +29,4 @@
     "enabled": true
   }
 }
+
