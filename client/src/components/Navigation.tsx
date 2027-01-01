@@ -21,18 +21,18 @@ const isActive = (href: string, location: string) =>
 
 // Hash entries stay in on-page section order so anchor jumps always move forward.
 const navLinks = [
-  { href: "/keynotes", label: "Keynotes" },
-  { href: "/color-coded-conversations", label: "Experiences" },
-  { href: "/schools", label: "Schools" },
-  { href: "/author", label: "Author & Book" },
-  { href: "#about", label: "About" },
+  { href: "#book", label: "Book" },
   { href: COMMUNITY_PATH, label: "Community" },
+  { href: "#speaking", label: "Speaking" },
+  { href: "#programs", label: "Programs" },
+  { href: "#about", label: "About" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [location] = useLocation();
+  const [location, navigate] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
@@ -55,13 +55,12 @@ export default function Navigation() {
     setMenuOpen(false);
 
     if (!href.startsWith("#")) {
-      if (location !== href) window.location.assign(href);
+      if (location !== href) navigate(href);
       return;
     }
 
     if (location !== "/") {
-      if (href === "#contact" && document.getElementById("contact")) scrollToSection(href);
-      else window.location.assign(`/${href}`);
+      navigate(`/${href}`);
       return;
     }
 
@@ -71,7 +70,7 @@ export default function Navigation() {
   const handleHomeClick = () => {
     setMenuOpen(false);
     if (location !== "/") {
-      window.location.assign("/");
+      navigate("/");
       return;
     }
     scrollToTop();
@@ -94,7 +93,7 @@ export default function Navigation() {
             <a
               href="/"
               onClick={(e) => { e.preventDefault(); handleHomeClick(); }}
-              className="flex flex-col leading-none max-[365px]:scale-90 origin-left"
+              className="flex flex-col leading-none"
               aria-label="Urmila Menon — Home"
             >
               <span
@@ -120,12 +119,12 @@ export default function Navigation() {
                   marginTop: "3px",
                 }}
               >
-                Keynote Speaker · Author
+                TEDx Speaker · Author · Educator · Artist
               </span>
             </a>
 
             {/* Desktop Nav */}
-            <ul className="hidden xl:flex items-center gap-6">
+            <ul className="hidden md:flex items-center gap-8">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   {/* Real hrefs, so these are crawlable and cmd-clickable; the
@@ -154,9 +153,9 @@ export default function Navigation() {
 
             {/* Desktop CTA */}
             <a
-              href={location === "/community" ? "/#contact" : "#contact"}
+              href="/#contact"
               onClick={(e) => { e.preventDefault(); handleNavClick("#contact"); }}
-              className="inline-flex min-h-11 items-center ml-auto mr-2 xl:mx-0 whitespace-nowrap px-2 sm:px-6 py-2"
+              className="hidden md:inline-flex items-center gap-2"
               style={{
                 fontFamily: "'Inter', sans-serif",
                 fontWeight: 600,
@@ -165,7 +164,7 @@ export default function Navigation() {
                 textTransform: "uppercase",
                 color: "#FFFFFF",
                 backgroundColor: "#CC0000",
-
+                padding: "0.625rem 1.5rem",
                 transition: "background-color 180ms",
                 textDecoration: "none",
               }}
@@ -178,7 +177,7 @@ export default function Navigation() {
             {/* Mobile hamburger */}
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              className="xl:hidden flex flex-col gap-1.5 p-2"
+              className="md:hidden flex flex-col gap-1.5 p-2"
               aria-label="Toggle menu"
             >
               {[0, 1, 2].map((i) => (
@@ -201,7 +200,7 @@ export default function Navigation() {
 
       {/* Mobile Menu */}
       <div
-        className="fixed inset-0 z-40 xl:hidden flex flex-col transition-all duration-300"
+        className="fixed inset-0 z-40 md:hidden flex flex-col transition-all duration-300"
         style={{
           backgroundColor: "#FFFFFF",
           opacity: menuOpen ? 1 : 0,
@@ -216,7 +215,7 @@ export default function Navigation() {
               Urmila Menon
             </div>
             <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "0.5625rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "#CC0000", marginTop: "4px" }}>
-              Keynote Speaker · Author
+              TEDx Speaker · Author · Educator · Artist
             </div>
           </div>
           {navLinks.map((link) => (
@@ -236,7 +235,7 @@ export default function Navigation() {
             </a>
           ))}
           <a
-            href={location === "/community" ? "/#contact" : "#contact"}
+            href="/#contact"
             onClick={(e) => { e.preventDefault(); handleNavClick("#contact"); setMenuOpen(false); }}
             style={{
               fontFamily: "'Inter', sans-serif",
