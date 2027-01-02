@@ -23,12 +23,13 @@ function metadata(path,[title,desc]){
  const pic=reel?'/media/speaker-reel-share.jpg':'/share/'+card+'.jpg';
  const alt=reel?'Urmila Menon · Keynote Speaker Reel':({speaking:'Urmila Menon at Offbeat Sparks',media:'Urmila Menon in the RTHK studio',book:'Urmila at the Color Coded book launch',community:'Guests in conversation with Urmila at The Hari',schools:'Urmila speaking at Hong Kong Academy',stage:'Urmila addressing a live audience',insights:'Urmila laughing with audience members',engagements:'The audience at Offbeat Sparks'})[card];
  const image=origin+pic;
+ const shareDescription=reel?'Watch Urmila Menon on stage. The Misfit Advantage, human agency in the age of AI and the power of human connection.':desc;
  const person={'@type':'Person','@id':origin+'/#urmila',name:'Urmila Menon',url:origin+'/',jobTitle:'Keynote speaker and author'};
  const data={'@context':'https://schema.org','@type':article?'Article':'WebPage',name:title,url,description:desc,author:person};
  if(article)data.headline=title.split(' | ')[0];
  if(reel)data.mainEntity={'@type':'VideoObject',name:title,description:desc,thumbnailUrl:image,contentUrl:origin+'/media/keynote-2027.mp4',duration:'PT4M12S',inLanguage:'en'};
  return `<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="${article?'article':'website'}"><meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta property="og:image:alt" content="${alt}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(shareDescription)}"><meta property="og:type" content="${article?'article':'website'}"><meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta property="og:image:alt" content="${alt}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${image}">
 <script type="application/ld+json">${JSON.stringify(data).replaceAll('<','\\u003c')}</script>`;
