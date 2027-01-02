@@ -17806,11 +17806,25 @@ const selectedEngagements = co.filter(event => event.featured).slice(0, 3);
 function rl({ topic: o, excludeSlug, featured: u = !1, selectedEvent }) {
   let c = u ? selectedEngagements
     : co.filter(f => f.slug !== excludeSlug && (f.programme === o || f.also?.includes(o)));
-  if (selectedEvent) {
+  if (selectedEvent && selectedEngagements.includes(selectedEvent)) {
     const index = selectedEngagements.indexOf(selectedEvent);
     const others = selectedEngagements.slice(index + 1).concat(selectedEngagements.slice(0, index));
     // Keep existing programme links after the next featured engagements, without duplicates.
     c = [...new Set([...others, ...c])];
+  } else if (selectedEvent && c.length < 3) {
+    // Start with the same programme, then connect related audiences and formats.
+    const suggestions = {
+      communication: ["cuhk", "women-of-hong-kong"],
+      experience: ["community-conversations", "bookazine", "women-of-hong-kong"],
+      author: ["harpers-bazaar", "community-conversations"],
+      storytelling: ["egn-peer-network", "symbiosis-ssodl", "harpers-bazaar"],
+      community: ["harpers-bazaar", "bookazine"],
+    };
+    for (const slug of suggestions[o] || []) {
+      const event = co.find(item => item.slug === slug);
+      if (event && event !== selectedEvent && !c.includes(event)) c.push(event);
+      if (c.length === 3) break;
+    }
   }
   return c.length
     ? s.jsxs("section", {
@@ -17841,7 +17855,7 @@ function rl({ topic: o, excludeSlug, featured: u = !1, selectedEvent }) {
                   className: li + " group",
                   href: Tp(f),
                   children: [
-                    (u||selectedEvent||(o==="schools" && f.slug==="symbiosis-ssodl")||["misfit","communication","storytelling","workshops"].includes(o)) && f.image && s.jsx(Ee,{src:go+f.image,alt:f.alt,loading:"lazy",className:"featured-photo"+(f.poster?" fit":"")}),
+                    f.image && s.jsx(Ee,{src:go+f.image,alt:f.alt,loading:"lazy",className:"featured-photo"+(f.poster?" fit":"")}),
                     s.jsx("span", {
                       className: "section-label",
                       children: f.format,
@@ -18140,7 +18154,7 @@ function Sx({ e: o }) {
           }),
         ],
       }),
-      selectedEngagements.includes(o) && s.jsx(rl,{topic:o.programme,excludeSlug:o.slug,selectedEvent:o}),
+      s.jsx(rl,{topic:o.programme,excludeSlug:o.slug,selectedEvent:o}),
     ],
   });
 }
@@ -21706,6 +21720,7 @@ function R2() {
       }),
       s.jsx(k2, {}),
       s.jsx(jx, {}),
+      s.jsx(rl, { topic: "workshops" }),
       s.jsx(m0, {}),
       s.jsx($u, {}),
     ],
@@ -22235,7 +22250,7 @@ function L2({ reelResources = false }) {
                       }),
                       s.jsx("h2", {
                         className: "text-4xl lg:text-5xl",
-                        children: "Color-Coded Conversations",
+                        children: s.jsx("a", { href: "/engagements/harpers-bazaar", children: "Color-Coded Conversations" }),
                       }),
                       s.jsx("p", {
                         className: "my-5",
@@ -22246,6 +22261,13 @@ function L2({ reelResources = false }) {
                         className: "btn-red",
                         href: "/color-coded-conversations",
                         children: "Host a private edition",
+                      }),
+                      s.jsx("div", {
+                        children: s.jsx("a", {
+                          className: St + " mt-3",
+                          href: "/engagements/harpers-bazaar",
+                          children: "View the Harper’s BAZAAR engagement →",
+                        }),
                       }),
                       s.jsx("div", {
                         children: s.jsx("a", {
