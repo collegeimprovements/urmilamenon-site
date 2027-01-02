@@ -18283,7 +18283,7 @@ function Tx() {
           s.jsx("div", {
             className: "grid sm:grid-cols-2 gap-8 mt-8",
             children: co
-              .filter((o) => o.coverage && o.slug!=="offbeat-sparks")
+              .filter((o) => o.coverage && o.slug!=="offbeat-sparks" && o.slug!=="hong-kong-academy")
               .map((o) =>
                 s.jsxs(
                   "a",
