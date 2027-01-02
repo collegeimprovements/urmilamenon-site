@@ -1,7 +1,7 @@
 export function pages({events,articles,topics,urls}){
 const pages={
  '/':['Urmila Menon | Hong Kong Keynote Speaker & Author','Urmila Menon helps leaders and teams think independently, communicate with confidence and make better decisions in a world increasingly shaped by AI.'],
- '/speaker-reel':['Urmila Menon | 2027 Keynote Speaker Reel','Watch Urmila Menon’s 2027 keynote speaker reel, read the transcript, download organiser resources and enquire about a conference or corporate event.'],
+ '/speaker-reel':['Urmila Menon | 2027 Keynote Speaker Reel','Watch Urmila Menon on stage, The Misfit Advantage, Human Agency in the Age of AI, and the power of human connection.'],
  '/keynotes':['Keynotes & Corporate Workshops | Urmila Menon','Explore keynote talks and workshops on independent thinking, leadership communication and belonging for companies and conferences.'],
  '/schools':['School Keynotes & Author Visits | Urmila Menon','Plan a school keynote, author visit or education conference session with Urmila Menon. Explore identity, creativity, belonging and independent thinking.'],
  '/author':['Color Coded | Author Urmila Menon','Explore Color Coded: Finding Ourselves and Our Stories, meet author Urmila Menon and find literary festival sessions and author talks.'],
