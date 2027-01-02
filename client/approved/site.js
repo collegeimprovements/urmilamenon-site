@@ -17802,10 +17802,16 @@ function ii({ children: o, type: u = "keynote", reel: c = !1 }) {
   });
 }
 function po(){return null}
-function rl({ topic: o, excludeSlug, featured: u = !1 }) {
-  const c = u
-    ? co.filter((f) => f.featured).slice(0, 3)
-    : co.filter((f) => f.slug!==excludeSlug && (f.programme === o || f.also?.includes(o)));
+const selectedEngagements = co.filter(event => event.featured).slice(0, 3);
+function rl({ topic: o, excludeSlug, featured: u = !1, selectedEvent }) {
+  let c = u ? selectedEngagements
+    : co.filter(f => f.slug !== excludeSlug && (f.programme === o || f.also?.includes(o)));
+  if (selectedEvent) {
+    const index = selectedEngagements.indexOf(selectedEvent);
+    const others = selectedEngagements.slice(index + 1).concat(selectedEngagements.slice(0, index));
+    // Keep existing programme links after the next featured engagements, without duplicates.
+    c = [...new Set([...others, ...c])];
+  }
   return c.length
     ? s.jsxs("section", {
         className: "container py-10",
@@ -17835,7 +17841,7 @@ function rl({ topic: o, excludeSlug, featured: u = !1 }) {
                   className: li + " group",
                   href: Tp(f),
                   children: [
-                    (u||(o==="schools" && f.slug==="symbiosis-ssodl")||["misfit","communication","storytelling","workshops"].includes(o)) && f.image && s.jsx(Ee,{src:go+f.image,alt:f.alt,loading:"lazy",className:"featured-photo"+(f.poster?" fit":"")}),
+                    (u||selectedEvent||(o==="schools" && f.slug==="symbiosis-ssodl")||["misfit","communication","storytelling","workshops"].includes(o)) && f.image && s.jsx(Ee,{src:go+f.image,alt:f.alt,loading:"lazy",className:"featured-photo"+(f.poster?" fit":"")}),
                     s.jsx("span", {
                       className: "section-label",
                       children: f.format,
@@ -18134,7 +18140,7 @@ function Sx({ e: o }) {
           }),
         ],
       }),
-      o.slug==="vodafone-min" && s.jsx(rl,{topic:"misfit",excludeSlug:o.slug}),
+      selectedEngagements.includes(o) && s.jsx(rl,{topic:o.programme,excludeSlug:o.slug,selectedEvent:o}),
     ],
   });
 }
@@ -18315,14 +18321,14 @@ function SpeakerIntro() {
   ]});
 }
 function Ex() {
-  return s.jsxs(ii, {
-    reel: !0,
+  return s.jsx(L2, { reelResources: true });
+}
+function ReelResources() {
+  return s.jsxs(s.Fragment, {
     children: [
-      s.jsx(Wu, {}),
       s.jsxs("div", {
         className: "container py-10",
         children: [
-          s.jsx(SpeakerIntro, {}),
           s.jsxs("details", {
             children: [
               s.jsx("summary", {
@@ -18362,7 +18368,6 @@ So the next time you feel like that light pink star amongst dark pink stars, don
           s.jsx("a", { className: "btn-red", href: "#contact", children: Np }),
         ],
       }),
-      s.jsx(rl, { featured: !0 }),
       s.jsxs("section", {
         id: "resources",
         className: "container scroll-mt-24 pb-12",
@@ -22177,7 +22182,7 @@ const q2 = [
     "book-launch-community_7ad37e6b.jpeg",
   ],
 ];
-function L2() {
+function L2({ reelResources = false }) {
   return (
     u0(),
     s.jsxs(s.Fragment, {
@@ -22420,6 +22425,7 @@ function L2() {
                 ],
               }),
             }),
+            reelResources && s.jsx(ReelResources, {}),
             s.jsx(Ps, {}),
           ],
         }),
