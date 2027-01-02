@@ -47,6 +47,16 @@ ${head}
 rmSync(out,{force:true,recursive:true});cpSync(src+'/public',out,{recursive:true});
 for(const f of ['favicon.ico','favicon-32.png','favicon-192.png','apple-touch-icon.png'])if(existsSync('client/public/'+f))cpSync('client/public/'+f,out+'/'+f);
 for(const f of ['site.js','site.css'])cpSync(src+'/'+f,out+'/'+f);
+// Store the reel in upload-sized parts, but serve one seekable MP4 at the original URL.
+// A future single-file replacement takes precedence over the parts.
+const reelPath='/media/keynote-2027.mp4';
+if(!existsSync(out+reelPath)){
+ const dir=src+'/reel/';
+ const parts=readdirSync(dir).filter(f=>/^keynote-2027[.]part[0-9]{2}$/.test(f)).sort();
+ const reel=Buffer.concat(parts.map(f=>readFileSync(dir+f)));
+ if(createHash('sha256').update(reel).digest('hex')!=='f54860475f26cea75605e6854d22344d1505ec83cf164b1e22cb063a5d9ce810')throw Error('Incomplete or changed speaker reel');
+ write(reelPath,reel);
+}
 // The Worker needs each video's length to serve byte ranges (handleVideo in worker/index.ts).
 write('/video-sizes.json',JSON.stringify(Object.fromEntries(readdirSync(out+'/media').filter(f=>f.endsWith('.mp4')).map(f=>['/media/'+f,statSync(out+'/media/'+f).size]))));
 const server=serve(out,true).listen(0,'127.0.0.1');await once(server,'listening');
